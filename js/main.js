@@ -1,83 +1,94 @@
 const REPO = 'aw-anonymous-writer/novels_lists';
-const WORKS_PATH = 'works';
 
 async function fetchWorks() {
-  const treeUrl = `https://api.github.com/repos/${REPO}/contents/${WORKS_PATH}`;
-  const res = await fetch(treeUrl);
-  if (!res.ok) throw new Error('Failed to list works');
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/works`);
+  if (!res.ok) throw new Error('list failed');
   const folders = await res.json();
-
   const works = [];
+
   for (const folder of folders) {
     if (folder.type !== 'dir') continue;
     try {
-      const infoRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${folder.path}/info.json`);
+      const infoRes = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${folder.path}/info.json`);
       if (!infoRes.ok) continue;
-      const infoData = await infoRes.json();
-      const content = atob(infoData.content.replace(/\n/g, ''));
-      works.push(JSON.parse(content));
+      const work = await infoRes.json();
+      works.push(work);
     } catch (e) {
-      console.warn('Failed to load', folder.name, e);
+      console.warn(folder.name, e);
     }
   }
   return works;
 }
 
-function matches(work, query, filters) {
-  if (!query) return true;
-  const q = query.toLowerCase();
-  if (filters.title && (work.title.toLowerCase().includes(q) || (work.short_title && work.short_title.toLowerCase().includes(q)))) return true;
-  if (filters.tags && work.tags.some(t => t.toLowerCase().includes(q))) return true;
-  if (filters.intro && work.introduction.toLowerCase().includes(q)) return true;
-  if (filters.genre && work.genre.toLowerCase().includes(q)) return true;
+function matches(work, q, filters) {
+  if (!q) return true;
+  const lower = q.toLowerCase();
+  if (filters.title && (work.title.toLowerCase().includes(lower) || (work.short_title || '').toLowerCase().includes(lower))) return true;
+  if (filters.tags && work.tags.some(t => t.toLowerCase().includes(lower))) return true;
+  if (filters.intro && work.introduction.toLowerCase().includes(lower)) return true;
+  if (filters.genre && work.genre.toLowerCase().includes(lower)) return true;
   return false;
 }
 
 function render(works, query, filters) {
-  const container = document.getElementById('results');
-  const filtered = works.filter(w => matches(w, query, filters));
+  const el = document.getElementById('results');
+  const list = works.filter(w => matches(w, query, filters));
 
-  if (filtered.length === 0) {
-    container.innerHTML = '<div class="empty">該当する作品が見つかりませんでした</div>';
+  if (!list.length) {
+    el.innerHTML = '<div class="empty">該当する作品がありません</div>';
     return;
   }
 
-  container.innerHTML = filtered.map(work => `
+  el.innerHTML = list.map(w => `
     <article class="card">
-      <h2><a href="${work.kakuyomu_url}" target="_blank" rel="noopener">${work.title}</a></h2>
-      <div class="meta">${work.id} ・ ${work.genre} ・ ${work.status || ''}</div>
-      ${work.catchphrase ? `<p class="catch">${work.catchphrase}</p>` : ''}
-      <div class="tags">${work.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      <div class="intro" id="intro-${work.id}">${work.introduction}</div>
-      <button class="expand" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? '閉じる' : 'もっと見る';">もっと見る</button>
+      <h2><a href="${w.kakuyomu_url}" target="_blank" rel="noopener">${w.title}</a></h2>
+      <div class="meta">${w.id} · ${w.genre}</div>
+      ${w.catchphrase ? `<p class="catch">${w.catchphrase}</p>` : ''}
+      <div class="tags">${w.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="intro">${w.introduction}</div>
+      <button class="more" type="button">続きを読む</button>
     </article>
   `).join('');
+
+  el.querySelectorAll('.more').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const intro = btn.previousElementSibling;
+      intro.classList.toggle('open');
+      btn.textContent = intro.classList.contains('open') ? '閉じる' : '続きを読む';
+    });
+  });
 }
 
 async function init() {
-  const searchInput = document.getElementById('search');
-  const filterInputs = document.querySelectorAll('.filters input');
+  const input = document.getElementById('search');
+  const filterBtns = document.querySelectorAll('#filters button');
   let works = [];
+
+  const getFilters = () => {
+    const f = { title: false, tags: false, intro: false, genre: false };
+    filterBtns.forEach(b => {
+      if (b.classList.contains('on')) f[b.dataset.filter] = true;
+    });
+    return f;
+  };
 
   try {
     works = await fetchWorks();
   } catch (e) {
-    document.getElementById('results').innerHTML = '<div class="empty">データの取得に失敗しました</div>';
+    document.getElementById('results').innerHTML = '<div class="empty">データを読み込めませんでした</div>';
     return;
   }
 
-  const update = () => {
-    const filters = {
-      title: document.querySelector('input[value="title"]').checked,
-      tags: document.querySelector('input[value="tags"]').checked,
-      intro: document.querySelector('input[value="intro"]').checked,
-      genre: document.querySelector('input[value="genre"]').checked,
-    };
-    render(works, searchInput.value.trim(), filters);
-  };
+  const update = () => render(works, input.value.trim(), getFilters());
 
-  searchInput.addEventListener('input', update);
-  filterInputs.forEach(i => i.addEventListener('change', update));
+  input.addEventListener('input', update);
+  filterBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      b.classList.toggle('on');
+      update();
+    });
+  });
+
   update();
 }
 
