@@ -7,27 +7,28 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <header>
-    <h1>匿名の作家さん</h1>
-    <p class="subtitle">作品検索</p>
-  </header>
+  <div class="page">
+    <header>
+      <div class="mark">匿</div>
+      <h1>匿名の作家さん</h1>
+      <p class="lead">作品を探す</p>
+    </header>
 
-  <main>
-    <section class="search-section">
-      <input type="search" id="search" placeholder="作品名・タグ・紹介文・ジャンルで検索" autocomplete="off">
-      <div class="filters">
-        <label><input type="checkbox" value="title" checked> タイトル</label>
-        <label><input type="checkbox" value="tags" checked> タグ</label>
-        <label><input type="checkbox" value="intro" checked> 紹介文</label>
-        <label><input type="checkbox" value="genre" checked> ジャンル</label>
+    <section class="search-wrap">
+      <input type="search" id="search" placeholder="タイトル、タグ、紹介文、ジャンル…" autocomplete="off">
+      <div class="filters" id="filters">
+        <button type="button" data-filter="title" class="on">タイトル</button>
+        <button type="button" data-filter="tags" class="on">タグ</button>
+        <button type="button" data-filter="intro" class="on">紹介文</button>
+        <button type="button" data-filter="genre" class="on">ジャンル</button>
       </div>
     </section>
 
     <section id="results" class="results"></section>
-  </main>
+  </div>
 
   <footer>
-    <p>データソース: <a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">novels_lists</a></p>
+    <a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">データソース</a>
   </footer>
 
   <script src="js/main.js"></script>
