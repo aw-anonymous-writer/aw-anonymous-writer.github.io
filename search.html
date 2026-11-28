@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品検索 - 匿名の作家さん</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="hero small">
+    <div class="hero-inner">
+      <h1><a href="index.html">匿名の作家さん</a></h1>
+      <p class="tagline">作品検索</p>
+    </div>
+    <button id="theme-toggle" class="theme-btn" aria-label="テーマ切り替え">🌙</button>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <input type="search" id="search" placeholder="タイトル・タグ・紹介文・ジャンルで検索" autocomplete="off">
+      <div class="filters" id="filters">
+        <button type="button" data-filter="title" class="on">タイトル</button>
+        <button type="button" data-filter="tags" class="on">タグ</button>
+        <button type="button" data-filter="intro" class="on">紹介文</button>
+        <button type="button" data-filter="genre" class="on">ジャンル</button>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">トップへ</a> ・ データ管理：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">novels_lists</a></p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
