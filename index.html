@@ -7,28 +7,41 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="mark">匿</div>
+  <header class="hero">
+    <div class="hero-inner">
       <h1>匿名の作家さん</h1>
-      <p class="lead">作品を探す</p>
-    </header>
+      <p class="tagline">現代ダンジョンラノベを書いています</p>
+    </div>
+  </header>
 
-    <section class="search-wrap">
-      <input type="search" id="search" placeholder="タイトル、タグ、紹介文、ジャンル…" autocomplete="off">
+  <main>
+    <section class="about">
+      <h2>このサイトについて</h2>
+      <p>ここは「匿名の作家さん」の公式サイトです。カクヨムで公開している作品をまとめています。</p>
+      <p>各作品には管理番号を振っています。形式は <code>AWN-0001-A</code> のようになります。</p>
+      <ul class="id-explain">
+        <li><strong>AWN</strong>：固定のプレフィックス</li>
+        <li><strong>0001</strong>：通し番号（4桁）</li>
+        <li><strong>A</strong>：一次作品。B以降は同じ番号の番外・二次作品</li>
+      </ul>
+      <p class="note">例：てくてくダンジョンは AWN-0001-A です。</p>
+    </section>
+
+    <section class="search-section">
+      <h2>作品一覧</h2>
+      <input type="search" id="search" placeholder="タイトル・タグ・紹介文・ジャンルで検索" autocomplete="off">
       <div class="filters" id="filters">
         <button type="button" data-filter="title" class="on">タイトル</button>
         <button type="button" data-filter="tags" class="on">タグ</button>
         <button type="button" data-filter="intro" class="on">紹介文</button>
         <button type="button" data-filter="genre" class="on">ジャンル</button>
       </div>
+      <div id="results" class="results"></div>
     </section>
-
-    <section id="results" class="results"></section>
-  </div>
+  </main>
 
   <footer>
-    <a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">データソース</a>
+    <p>データ管理：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">novels_lists</a></p>
   </footer>
 
   <script src="js/main.js"></script>
