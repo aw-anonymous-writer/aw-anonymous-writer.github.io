@@ -21,30 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main site
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           path: site
-
-      - name: Checkout tekuteku_dungeon
-        uses: actions/checkout@v4
-        with:
-          repository: aw-anonymous-writer/tekuteku_dungeon
-          path: site/tekuteku_dungeon
-
-      - name: Generate sitemap.xml
-        uses: cicirello/generate-sitemap@v1
-        with:
-          base-url: https://github.io
-          path-to-root: site
-          exclude-paths: |
-            404.html
-            google*.html
-            **/404.html
-
-      - name: Remove sub-repos before deploy
-        run: |
-          rm -rf site/tekuteku_dungeon
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
