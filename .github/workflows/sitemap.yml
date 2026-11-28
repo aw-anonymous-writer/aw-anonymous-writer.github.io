@@ -19,9 +19,10 @@ jobs:
         uses: cicirello/generate-sitemap@v1
         with:
           base-url: https://github.io
-          # 除外したいフォルダやファイルがあれば以下を有効化
-          # exclude-paths: |
-          #   404.html
+          exclude-paths: |
+            404.html
+            google1389baa273edf02a.html
+
 
       - name: Commit and push sitemap.xml
         run: |
