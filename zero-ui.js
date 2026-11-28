@@ -1,25 +1,20 @@
 (function() {
   'use strict';
-  // Zero UI v4 - radial (pointer) + hamburger
+  // Zero UI v5 - robust radial
 
   let pages = [];
   let radialOpen = false;
   let hamburgerOpen = false;
   let pressTimer = null;
   let startX = 0, startY = 0;
-  let tapCount = 0;
-  let lastTapTime = 0;
-  let isPressing = false;
+  let tapTimes = [];
 
   async function loadSitemap() {
     try {
       const res = await fetch('sitemap-zero.json');
-      if (!res.ok) throw new Error('fetch failed');
       const data = await res.json();
       pages = data.pages || [];
-      console.log('[ZeroUI] pages loaded:', pages.length);
     } catch (e) {
-      console.warn('[ZeroUI] sitemap load failed', e);
       pages = [
         { title: 'トップ', url: '/' },
         { title: '作品検索', url: '/search.html' },
@@ -27,6 +22,8 @@
         { title: '特例国家保全士', url: '/tokurei-hozen/' }
       ];
     }
+    if (!pages.length) pages = [{ title: 'トップ', url: '/' }];
+    console.log('[ZeroUI] ready, pages:', pages.length);
   }
 
   function createHiddenNav() {
@@ -60,9 +57,7 @@
         font-size: 1.5rem;
         cursor: pointer;
         backdrop-filter: blur(10px);
-        transition: transform 0.2s;
       }
-      #zero-hamburger:hover { transform: scale(1.1); }
       .zero-ham-menu {
         position: fixed;
         bottom: 5rem;
@@ -79,85 +74,42 @@
         transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         transform-origin: bottom right;
       }
-      .zero-ham-menu.open {
-        transform: scale(1);
-        opacity: 1;
-        pointer-events: auto;
-      }
+      .zero-ham-menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
       .zero-ham-menu a, .zero-ham-menu button {
-        display: block;
-        width: 100%;
-        padding: 0.8rem 1.2rem;
-        color: #f0e6ff;
-        text-decoration: none;
-        font-size: 0.9rem;
-        background: transparent;
-        border: none;
-        text-align: left;
-        cursor: pointer;
+        display: block; width: 100%; padding: 0.8rem 1.2rem;
+        color: #f0e6ff; text-decoration: none; font-size: 0.9rem;
+        background: transparent; border: none; text-align: left; cursor: pointer;
         border-bottom: 1px solid rgba(255,255,255,0.06);
       }
       .zero-ham-menu a:hover, .zero-ham-menu button:hover { background: rgba(155,126,217,0.35); }
-      .zero-radial {
-        position: fixed;
-        z-index: 10000;
-        pointer-events: none;
-      }
+      .zero-radial { position: fixed; z-index: 10000; pointer-events: none; }
       .zero-radial .item {
-        position: absolute;
-        width: 70px;
-        height: 70px;
-        margin: -35px 0 0 -35px;
-        border-radius: 50%;
-        background: rgba(20,20,28,0.94);
-        color: #f0e6ff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        font-size: 0.66rem;
-        line-height: 1.2;
-        cursor: pointer;
-        pointer-events: auto;
-        border: 1px solid rgba(212,196,240,0.45);
-        box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+        position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px;
+        border-radius: 50%; background: rgba(20,20,28,0.95); color: #f0e6ff;
+        display: flex; align-items: center; justify-content: center;
+        text-align: center; font-size: 0.68rem; line-height: 1.2; cursor: pointer;
+        pointer-events: auto; border: 1px solid rgba(212,196,240,0.5);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.5);
         transform: scale(0);
-        transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .zero-radial.open .item { transform: scale(1); }
       .zero-radial .item:hover { background: #9b7ed9; color: #fff; }
       .zero-help-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.6);
-        z-index: 10001;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s;
+        position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+        z-index: 10001; display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s;
       }
       .zero-help-overlay.open { opacity: 1; pointer-events: auto; }
       .zero-help-box {
-        background: #16161e;
-        color: #f0e6ff;
-        padding: 1.8rem;
-        border-radius: 16px;
-        max-width: 420px;
-        width: 90%;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        background: #16161e; color: #f0e6ff; padding: 1.8rem; border-radius: 16px;
+        max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
       }
       .zero-help-box h3 { margin: 0 0 1rem; color: #d4c4f0; }
       .zero-help-box p { margin: 0.6rem 0; font-size: 0.92rem; line-height: 1.6; }
       .zero-help-box button {
-        margin-top: 1.2rem;
-        background: #9b7ed9;
-        color: #fff;
-        border: none;
-        padding: 0.5rem 1.2rem;
-        border-radius: 8px;
-        cursor: pointer;
+        margin-top: 1.2rem; background: #9b7ed9; color: #fff; border: none;
+        padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer;
       }
     `;
     document.head.appendChild(style);
@@ -175,27 +127,26 @@
     overlay.innerHTML = `
       <div class="zero-help-box">
         <h3>メニューの使い方</h3>
-        <p><strong>放射状メニュー</strong>：画面の任意の場所を長押し（PCは右クリック）、またはトリプルタップすると開きます。</p>
-        <p><strong>ハンバーガー</strong>：右下の☰ボタンを押すと通常のメニューが開きます。</p>
-        <p>メニュー内の「❓ ヘルプ」から、いつでもこの説明を見られます。</p>
+        <p><strong>放射状メニュー</strong><br>・画面の空いている場所を長押し（約0.5秒）<br>・またはトリプルタップ<br>・PCは右クリックでも開きます</p>
+        <p><strong>ハンバーガー</strong>：右下の☰ボタン</p>
+        <p>メニュー内の「❓ ヘルプ」からいつでもこの説明を見られます。</p>
         <button type="button">わかった</button>
       </div>
     `;
     document.body.appendChild(overlay);
     requestAnimationFrame(() => overlay.classList.add('open'));
-
     const close = () => {
       overlay.classList.remove('open');
       setTimeout(() => overlay.remove(), 300);
       if (firstTime) localStorage.setItem('zero-ui-seen', '1');
     };
-    overlay.querySelector('button').addEventListener('click', close);
-    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+    overlay.querySelector('button').onclick = close;
+    overlay.onclick = e => { if (e.target === overlay) close(); };
   }
 
   function openRadial(x, y) {
-    console.log('[ZeroUI] openRadial', x, y);
-    if (radialOpen || !pages.length) return;
+    console.log('[ZeroUI] opening radial at', x, y);
+    if (radialOpen) return;
     closeHamburger();
     radialOpen = true;
 
@@ -203,16 +154,16 @@
     container.className = 'zero-radial';
     document.body.appendChild(container);
 
-    const radius = 110;
+    const radius = 115;
     const count = Math.min(pages.length, 6);
-    const angleStep = (Math.PI * 2) / count;
+    const step = (Math.PI * 2) / count;
 
     pages.slice(0, count).forEach((p, i) => {
-      const angle = angleStep * i - Math.PI / 2;
-      let px = x + Math.cos(angle) * radius;
-      let py = y + Math.sin(angle) * radius;
-      px = Math.max(50, Math.min(window.innerWidth - 50, px));
-      py = Math.max(50, Math.min(window.innerHeight - 50, py));
+      const ang = step * i - Math.PI / 2;
+      let px = x + Math.cos(ang) * radius;
+      let py = y + Math.sin(ang) * radius;
+      px = Math.max(55, Math.min(window.innerWidth - 55, px));
+      py = Math.max(55, Math.min(window.innerHeight - 55, py));
 
       const item = document.createElement('a');
       item.className = 'item';
@@ -229,11 +180,11 @@
 
     const close = () => {
       container.classList.remove('open');
-      setTimeout(() => container.remove(), 300);
+      setTimeout(() => container.remove(), 280);
       radialOpen = false;
       document.removeEventListener('click', close);
     };
-    setTimeout(() => document.addEventListener('click', close), 100);
+    setTimeout(() => document.addEventListener('click', close), 80);
   }
 
   function openHamburger() {
@@ -250,10 +201,7 @@
     document.body.appendChild(menu);
     requestAnimationFrame(() => menu.classList.add('open'));
 
-    menu.querySelector('#zero-help-btn').addEventListener('click', () => {
-      closeHamburger();
-      showHelp();
-    });
+    menu.querySelector('#zero-help-btn').onclick = () => { closeHamburger(); showHelp(); };
 
     const close = (e) => {
       if (!menu.contains(e.target) && e.target.id !== 'zero-hamburger') {
@@ -272,92 +220,97 @@
     hamburgerOpen = false;
   }
 
-  function cancelPress() {
-    if (pressTimer) {
-      clearTimeout(pressTimer);
-      pressTimer = null;
-    }
-    isPressing = false;
+  function isInteractive(el) {
+    return el.closest && el.closest('a, button, input, textarea, select, #zero-hamburger, .zero-ham-menu, .zero-radial');
   }
 
   function setupEvents() {
-    console.log('[ZeroUI] setting up events');
+    // === Long press (mouse + touch) ===
+    function startPress(clientX, clientY, target) {
+      if (isInteractive(target)) return;
+      startX = clientX;
+      startY = clientY;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        openRadial(startX, startY);
+      }, 420);
+    }
 
-    // Pointer events for both mouse and touch (modern browsers)
-    document.addEventListener('pointerdown', function(e) {
-      if (e.button === 2) return; // ignore right click here
-      if (e.target.closest('#zero-hamburger, .zero-ham-menu, input, textarea, a, button')) return;
-      startX = e.clientX;
-      startY = e.clientY;
-      isPressing = true;
-      pressTimer = setTimeout(function() {
-        if (isPressing) {
-          console.log('[ZeroUI] long press detected');
-          openRadial(startX, startY);
-          isPressing = false;
-        }
-      }, 450);
-    });
-
-    document.addEventListener('pointermove', function(e) {
-      if (!isPressing) return;
-      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 18) {
-        cancelPress();
+    function movePress(clientX, clientY) {
+      if (!pressTimer) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > 20) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
       }
-    });
+    }
 
-    document.addEventListener('pointerup', function() {
-      cancelPress();
-    });
+    function endPress() {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+    }
 
-    document.addEventListener('pointercancel', cancelPress);
+    // Mouse
+    document.addEventListener('mousedown', e => {
+      if (e.button !== 0) return;
+      startPress(e.clientX, e.clientY, e.target);
+    }, true);
 
-    // Right click (desktop)
-    document.addEventListener('contextmenu', function(e) {
-      if (e.target.closest('input, textarea, a, button, #zero-hamburger')) return;
+    document.addEventListener('mousemove', e => movePress(e.clientX, e.clientY), true);
+    document.addEventListener('mouseup', endPress, true);
+
+    // Touch
+    document.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      startPress(t.clientX, t.clientY, e.target);
+    }, { capture: true, passive: true });
+
+    document.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      movePress(t.clientX, t.clientY);
+    }, { capture: true, passive: true });
+
+    document.addEventListener('touchend', endPress, { capture: true, passive: true });
+    document.addEventListener('touchcancel', endPress, { capture: true, passive: true });
+
+    // Right click
+    document.addEventListener('contextmenu', e => {
+      if (isInteractive(e.target)) return;
       e.preventDefault();
-      console.log('[ZeroUI] contextmenu');
       openRadial(e.clientX, e.clientY);
-    });
+    }, true);
 
-    // Triple tap (touch)
-    document.addEventListener('touchend', function(e) {
+    // Triple tap
+    document.addEventListener('touchend', e => {
       if (e.changedTouches.length !== 1) return;
-      if (e.target.closest('#zero-hamburger, .zero-ham-menu')) return;
+      if (isInteractive(e.target)) return;
       const now = Date.now();
-      if (now - lastTapTime < 400) {
-        tapCount++;
-      } else {
-        tapCount = 1;
-      }
-      lastTapTime = now;
-      if (tapCount >= 3) {
-        tapCount = 0;
+      tapTimes.push(now);
+      tapTimes = tapTimes.filter(t => now - t < 500);
+      if (tapTimes.length >= 3) {
+        tapTimes = [];
         const t = e.changedTouches[0];
-        console.log('[ZeroUI] triple tap');
         openRadial(t.clientX, t.clientY);
       }
-    }, { passive: true });
+    }, { capture: true, passive: true });
 
     // Hamburger
-    const btn = document.getElementById('zero-hamburger');
-    if (btn) {
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        openHamburger();
-      });
-    }
+    document.getElementById('zero-hamburger').addEventListener('click', e => {
+      e.stopPropagation();
+      openHamburger();
+    });
   }
 
   async function init() {
-    console.log('[ZeroUI] init');
     await loadSitemap();
     createHiddenNav();
     createUI();
     setupEvents();
+    console.log('[ZeroUI] events attached');
 
     if (!localStorage.getItem('zero-ui-seen')) {
-      setTimeout(() => showHelp(true), 800);
+      setTimeout(() => showHelp(true), 700);
     }
   }
 
