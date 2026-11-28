@@ -1,5 +1,6 @@
 (function() {
   'use strict';
+  // Zero UI v2 - hamburger only
 
   let pages = [];
   let hamburgerOpen = false;
@@ -191,10 +192,13 @@
   }
 
   function setupEvents() {
-    document.getElementById('zero-hamburger').addEventListener('click', function(e) {
-      e.stopPropagation();
-      openHamburger();
-    });
+    const btn = document.getElementById('zero-hamburger');
+    if (btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openHamburger();
+      });
+    }
   }
 
   async function init() {
