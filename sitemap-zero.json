@@ -1,0 +1,35 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "title": "トップ",
+      "url": "/",
+      "keywords": ["ホーム", "作家", "匿名"]
+    },
+    {
+      "id": "search",
+      "title": "作品検索",
+      "url": "/search.html",
+      "keywords": ["検索", "探す", "作品"]
+    },
+    {
+      "id": "tekuteku",
+      "title": "てくてくダンジョン 特設",
+      "url": "/tekuteku_dungeon/",
+      "keywords": ["てくてく", "ダンジョン", "AWN-0001"]
+    },
+    {
+      "id": "tokurei",
+      "title": "特例国家保全士 特設",
+      "url": "/tokurei-hozen/",
+      "keywords": ["特例", "保全士", "AWN-0002", "非公開"]
+    },
+    {
+      "id": "kakuyomu",
+      "title": "カクヨムプロフィール",
+      "url": "https://kakuyomu.jp/users/anonymous-writer",
+      "keywords": ["カクヨム", "プロフィール", "外部"],
+      "external": true
+    }
+  ]
+}
