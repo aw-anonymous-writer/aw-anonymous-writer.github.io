@@ -17,12 +17,20 @@
 
   <main>
     <section class="search-section">
-      <input type="search" id="search" placeholder="タイトル・タグ・紹介文・ジャンルで検索" autocomplete="off">
-      <div class="filters" id="filters">
-        <button type="button" data-filter="title" class="on">タイトル</button>
-        <button type="button" data-filter="tags" class="on">タグ</button>
-        <button type="button" data-filter="intro" class="on">紹介文</button>
-        <button type="button" data-filter="genre" class="on">ジャンル</button>
+      <input type="search" id="search" placeholder="タイトル・タグ・紹介文・ジャンルで検索（複数語はスペース区切り）" autocomplete="off">
+      <div class="search-controls">
+        <div class="filters" id="filters">
+          <button type="button" data-filter="title" class="on">タイトル</button>
+          <button type="button" data-filter="tags" class="on">タグ</button>
+          <button type="button" data-filter="intro" class="on">紹介文</button>
+          <button type="button" data-filter="genre" class="on">ジャンル</button>
+        </div>
+        <select id="sort">
+          <option value="relevance">関連度順</option>
+          <option value="title">タイトル順</option>
+          <option value="id">管理番号順</option>
+          <option value="status">ステータス順</option>
+        </select>
       </div>
       <div id="results" class="results"></div>
     </section>
