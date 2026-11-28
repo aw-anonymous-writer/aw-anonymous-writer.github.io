@@ -17,11 +17,11 @@ async function getTheme() {
     return new Promise(resolve => {
       const tx = db.transaction(STORE, 'readonly');
       const req = tx.objectStore(STORE).get(KEY);
-      req.onsuccess = () => resolve(req.result || 'dark');
-      req.onerror = () => resolve('dark');
+      req.onsuccess = () => resolve(req.result || 'light');
+      req.onerror = () => resolve('light');
     });
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -48,7 +48,7 @@ async function initTheme() {
   const btn = document.getElementById('theme-toggle');
   if (btn) {
     btn.addEventListener('click', async () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
       await setTheme(next);
