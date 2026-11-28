@@ -1,9 +1,14 @@
 (function() {
   'use strict';
-  // Zero UI v2 - hamburger only
+  // Zero UI - radial + hamburger, no pill
 
   let pages = [];
+  let radialOpen = false;
   let hamburgerOpen = false;
+  let longPressTimer = null;
+  let startX = 0, startY = 0;
+  let tapCount = 0;
+  let lastTapTime = 0;
 
   async function loadSitemap() {
     try {
@@ -91,6 +96,34 @@
         border-bottom: 1px solid rgba(255,255,255,0.06);
       }
       .zero-ham-menu a:hover, .zero-ham-menu button:hover { background: rgba(155,126,217,0.35); }
+      .zero-radial {
+        position: fixed;
+        z-index: 9999;
+        pointer-events: none;
+      }
+      .zero-radial .item {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        margin: -35px 0 0 -35px;
+        border-radius: 50%;
+        background: rgba(20,20,28,0.94);
+        color: #f0e6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.66rem;
+        line-height: 1.2;
+        cursor: pointer;
+        pointer-events: auto;
+        border: 1px solid rgba(212,196,240,0.45);
+        box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+        transform: scale(0);
+        transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .zero-radial.open .item { transform: scale(1); }
+      .zero-radial .item:hover { background: #9b7ed9; color: #fff; }
       .zero-help-overlay {
         position: fixed;
         inset: 0;
@@ -140,7 +173,8 @@
     overlay.innerHTML = `
       <div class="zero-help-box">
         <h3>メニューの使い方</h3>
-        <p>右下のハンバーガーボタン（☰）を押すとメニューが開きます。</p>
+        <p><strong>放射状メニュー</strong>：画面の任意の場所を長押し、またはトリプルタップすると開きます。</p>
+        <p><strong>ハンバーガー</strong>：右下の☰ボタンを押すと通常のメニューが開きます。</p>
         <p>メニュー内の「❓ ヘルプ」から、いつでもこの説明を見られます。</p>
         <button type="button">わかった</button>
       </div>
@@ -157,8 +191,52 @@
     overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   }
 
+  function openRadial(x, y) {
+    if (radialOpen || !pages.length) return;
+    closeHamburger();
+    radialOpen = true;
+
+    const container = document.createElement('div');
+    container.className = 'zero-radial';
+    document.body.appendChild(container);
+
+    const radius = 105;
+    const count = Math.min(pages.length, 7);
+    const angleStep = (Math.PI * 2) / count;
+
+    pages.slice(0, count).forEach((p, i) => {
+      const angle = angleStep * i - Math.PI / 2;
+      let px = x + Math.cos(angle) * radius;
+      let py = y + Math.sin(angle) * radius;
+      px = Math.max(45, Math.min(window.innerWidth - 45, px));
+      py = Math.max(45, Math.min(window.innerHeight - 45, py));
+
+      const item = document.createElement('a');
+      item.className = 'item';
+      item.href = p.url;
+      item.textContent = p.title;
+      if (p.external) item.target = '_blank';
+      item.style.left = px + 'px';
+      item.style.top = py + 'px';
+      item.style.transitionDelay = (i * 0.035) + 's';
+      container.appendChild(item);
+    });
+
+    requestAnimationFrame(() => container.classList.add('open'));
+
+    const close = () => {
+      container.classList.remove('open');
+      setTimeout(() => container.remove(), 320);
+      radialOpen = false;
+      document.removeEventListener('click', close);
+    };
+    setTimeout(() => document.addEventListener('click', close), 50);
+  }
+
   function openHamburger() {
     if (hamburgerOpen) { closeHamburger(); return; }
+    document.querySelectorAll('.zero-radial').forEach(el => el.remove());
+    radialOpen = false;
     hamburgerOpen = true;
 
     const menu = document.createElement('div');
@@ -192,6 +270,49 @@
   }
 
   function setupEvents() {
+    // Long press
+    document.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      longPressTimer = setTimeout(function() {
+        openRadial(startX, startY);
+      }, 480);
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function(e) {
+      if (!longPressTimer) return;
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - startX, t.clientY - startY) > 15) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function() {
+      clearTimeout(longPressTimer);
+      longPressTimer = null;
+    });
+
+    // Triple tap
+    document.addEventListener('touchend', function(e) {
+      if (e.changedTouches.length !== 1) return;
+      const now = Date.now();
+      if (now - lastTapTime < 350) {
+        tapCount++;
+      } else {
+        tapCount = 1;
+      }
+      lastTapTime = now;
+      if (tapCount >= 3) {
+        tapCount = 0;
+        const t = e.changedTouches[0];
+        openRadial(t.clientX, t.clientY);
+      }
+    });
+
+    // Hamburger
     const btn = document.getElementById('zero-hamburger');
     if (btn) {
       btn.addEventListener('click', function(e) {
