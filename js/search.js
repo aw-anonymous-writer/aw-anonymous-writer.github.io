@@ -18,30 +18,56 @@ async function fetchWorks() {
 
 function matches(work, q, filters) {
   if (!q) return true;
-  const lower = q.toLowerCase();
-  if (filters.title && (work.title.toLowerCase().includes(lower) || (work.short_title || '').toLowerCase().includes(lower))) return true;
-  if (filters.tags && work.tags.some(t => t.toLowerCase().includes(lower))) return true;
-  if (filters.intro && work.introduction.toLowerCase().includes(lower)) return true;
-  if (filters.genre && work.genre.toLowerCase().includes(lower)) return true;
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return true;
+
+  const check = (text) => text && terms.every(t => text.toLowerCase().includes(t));
+
+  if (filters.title && check(work.title + ' ' + (work.short_title || ''))) return true;
+  if (filters.tags && work.tags.some(t => check(t))) return true;
+  if (filters.intro && check(work.introduction)) return true;
+  if (filters.genre && check(work.genre)) return true;
   return false;
 }
 
-function render(works, query, filters) {
+function highlight(text, query) {
+  if (!query || !text) return text;
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  let result = text;
+  terms.forEach(term => {
+    const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    result = result.replace(re, '<mark>$1</mark>');
+  });
+  return result;
+}
+
+function render(works, query, filters, sortBy) {
   const el = document.getElementById('results');
-  const list = works.filter(w => matches(w, query, filters));
+  let list = works.filter(w => matches(w, query, filters));
+
+  if (sortBy === 'title') {
+    list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ja'));
+  } else if (sortBy === 'id') {
+    list.sort((a, b) => (a.id || '').localeCompare(b.id || ''));
+  } else if (sortBy === 'status') {
+    list.sort((a, b) => (a.status || '').localeCompare(b.status || '', 'ja'));
+  }
+
   if (!list.length) {
     el.innerHTML = '<div class="no-results">該当する作品がありません</div>';
     return;
   }
-  el.innerHTML = list.map(w => `
+
+  const count = `<div class="result-count">${list.length} 件見つかりました</div>`;
+  el.innerHTML = count + list.map(w => `
     <article class="result-card">
-      <h3><a href="${w.kakuyomu_url || '#'}" target="_blank" rel="noopener">${w.title}</a></h3>
+      <h3><a href="${w.kakuyomu_url || '#'}" target="_blank" rel="noopener">${highlight(w.title, query)}</a></h3>
       <div class="result-meta">${w.id} · ${w.genre} · ${w.status || ''}</div>
-      ${w.catchphrase ? `<p class="catch">${w.catchphrase}</p>` : ''}
-      <div class="result-tags">${w.tags.map(t => `<span>${t}</span>`).join('')}</div>
-      <div class="intro" style="max-height:4.5em; overflow:hidden; transition:max-height 0.3s;">${w.introduction.replace(/\n/g, '<br>')}</div>
-      <button class="more" type="button" style="margin-top:0.6rem; background:transparent; border:1px solid var(--border); color:var(--text-muted); padding:0.3rem 0.8rem; border-radius:6px; cursor:pointer;">続きを読む</button>
-      ${w.special_site ? `<p class="links" style="margin-top:0.8rem;"><a href="${w.special_site}">特設サイト</a></p>` : ''}
+      ${w.catchphrase ? `<p class="catch">${highlight(w.catchphrase, query)}</p>` : ''}
+      <div class="result-tags">${w.tags.map(t => `<span>${highlight(t, query)}</span>`).join('')}</div>
+      <div class="intro" style="max-height:4.5em; overflow:hidden; transition:max-height 0.3s;">${highlight(w.introduction.replace(/\n/g, '<br>'), query)}</div>
+      <button class="more" type="button" style="margin-top:0.8rem; background:transparent; border:1px solid var(--border); color:var(--text-muted); padding:0.35rem 0.9rem; border-radius:6px; cursor:pointer;">続きを読む</button>
+      ${w.special_site ? `<p class="links" style="margin-top:0.9rem;"><a href="${w.special_site}">特設サイト</a></p>` : ''}
     </article>
   `).join('');
 
@@ -62,6 +88,7 @@ function render(works, query, filters) {
 async function init() {
   const input = document.getElementById('search');
   const filterBtns = document.querySelectorAll('#filters button');
+  const sortSelect = document.getElementById('sort');
   let works = [];
   const getFilters = () => {
     const f = { title: false, tags: false, intro: false, genre: false };
@@ -74,9 +101,10 @@ async function init() {
     document.getElementById('results').innerHTML = '<div class="no-results">データを読み込めませんでした</div>';
     return;
   }
-  const update = () => render(works, input.value.trim(), getFilters());
+  const update = () => render(works, input.value.trim(), getFilters(), sortSelect ? sortSelect.value : 'relevance');
   input.addEventListener('input', update);
   filterBtns.forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); update(); }));
+  if (sortSelect) sortSelect.addEventListener('change', update);
   update();
 }
 
