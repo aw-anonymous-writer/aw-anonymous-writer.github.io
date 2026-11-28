@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>匿名の作家さん</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <h1>匿名の作家さん</h1>
+    <p class="subtitle">作品検索</p>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <input type="search" id="search" placeholder="作品名・タグ・紹介文・ジャンルで検索" autocomplete="off">
+      <div class="filters">
+        <label><input type="checkbox" value="title" checked> タイトル</label>
+        <label><input type="checkbox" value="tags" checked> タグ</label>
+        <label><input type="checkbox" value="intro" checked> 紹介文</label>
+        <label><input type="checkbox" value="genre" checked> ジャンル</label>
+      </div>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer>
+    <p>データソース: <a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">novels_lists</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
