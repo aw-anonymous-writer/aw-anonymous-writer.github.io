@@ -3,7 +3,7 @@ name: Generate Sitemap
 on:
   push:
     branches:
-      - main # ※デフォルトブランチが master の場合は master に変更
+      - main
 
 permissions:
   contents: write
@@ -22,7 +22,6 @@ jobs:
           exclude-paths: |
             404.html
             google1389baa273edf02a.html
-
 
       - name: Commit and push sitemap.xml
         run: |
