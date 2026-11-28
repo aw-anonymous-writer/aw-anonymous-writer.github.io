@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aw-anonymous-writer.github.io/sitemap.xml
