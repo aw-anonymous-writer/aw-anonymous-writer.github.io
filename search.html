@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>作品検索 - 匿名の作家さん</title>
+  <title>作品検索データベース - 匿名の作家さん</title>
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <header class="hero small">
     <div class="hero-inner">
       <h1><a href="index.html">匿名の作家さん</a></h1>
-      <p class="tagline">作品検索</p>
+      <p class="tagline">作品検索データベース</p>
     </div>
     <button id="theme-toggle" class="theme-btn" aria-label="テーマ切り替え">🌙</button>
   </header>
 
   <main>
     <section class="search-section">
+      <h2>作品検索データベース</h2>
       <input type="search" id="search" placeholder="タイトル・タグ・紹介文・ジャンルで検索（複数語はスペース区切り）" autocomplete="off">
       <div class="search-controls">
         <div class="filters" id="filters">
@@ -37,11 +38,11 @@
   </main>
 
   <footer>
-    <p>データ管理：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank">novels_lists</a></p>
+    <p>データ管理：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank" rel="noopener">novels_lists</a></p>
   </footer>
 
   <script src="js/theme.js"></script>
-  <script src="js/search.js"></script>
-  <script src="zero-ui.js?v=6" defer></script>
+  <script src="js/search.js?v=7"></script>
+  <script src="zero-ui.js?v=7" defer></script>
 </body>
 </html>
