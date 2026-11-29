@@ -1,6 +1,5 @@
 (function() {
   'use strict';
-  // Zero UI radial navigation
 
   let pages = [];
   let radialOpen = false;
@@ -38,8 +37,6 @@
   }
 
   function createUI() {
-    document.body.style.webkitTouchCallout = 'none';
-
     const style = document.createElement('style');
     style.textContent = `
       #zero-hamburger {
@@ -49,6 +46,7 @@
         background: rgba(20,20,28,0.94); color: #fff; font-size: 1.45rem;
         cursor: pointer; backdrop-filter: blur(10px);
         box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+        touch-action: manipulation;
       }
       .zero-ham-menu {
         position: fixed; bottom: 5.15rem; right: 1.2rem; z-index: 9999;
@@ -80,9 +78,11 @@
         box-shadow: 0 6px 20px rgba(0,0,0,0.5);
         opacity: 0; transform: translate(-50%, -50%) scale(0);
         transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s;
+        touch-action: manipulation;
+        user-select: none;
       }
       .zero-radial.open .item { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      .zero-radial .item:hover { background: #9b7ed9; color: #fff; }
+      .zero-radial .item:hover, .zero-radial .item:focus-visible { background: #9b7ed9; color: #fff; }
       .zero-help-overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,0.65);
         z-index: 10001; display: flex; align-items: center; justify-content: center;
@@ -115,8 +115,8 @@
     overlay.innerHTML = `
       <div class="zero-help-box">
         <h3>メニューの使い方</h3>
-        <p><strong>放射状メニュー</strong><br>空いている場所を長押し（約0.4秒）またはトリプルタップ。PCは右クリックでも開きます。</p>
-        <p><strong>ハンバーガー</strong>：右下の☰</p>
+        <p><strong>放射状メニュー</strong><br>画面の空いている場所を長押し、またはマウスを右クリックすると開きます。</p>
+        <p><strong>ハンバーガー</strong>：右下の☰からも開けます。</p>
         <button type="button">わかった</button>
       </div>
     `;
@@ -127,6 +127,7 @@
       setTimeout(() => overlay.remove(), 300);
       if (firstTime) localStorage.setItem('zero-ui-seen', '1');
     };
+    overlay.queryCommandEnabled = false;
     overlay.querySelector('button').onclick = close;
     overlay.onclick = e => { if (e.target === overlay) close(); };
   }
@@ -165,13 +166,13 @@
     requestAnimationFrame(() => container.classList.add('open'));
 
     const close = (e) => {
-      if (e && e.target && e.target.classList.contains('item')) return;
+      if (e && e.target && e.target.closest('.item')) return;
       container.classList.remove('open');
       setTimeout(() => container.remove(), 280);
       radialOpen = false;
-      document.removeEventListener('click', close);
+      document.removeEventListener('pointerdown', close);
     };
-    setTimeout(() => document.addEventListener('click', close), 100);
+    setTimeout(() => document.addEventListener('pointerdown', close, true), 120);
   }
 
   function openHamburger() {
@@ -192,10 +193,10 @@
     const close = (e) => {
       if (!menu.contains(e.target) && e.target.id !== 'zero-hamburger') {
         closeHamburger();
-        document.removeEventListener('click', close);
+        document.removeEventListener('pointerdown', close);
       }
     };
-    setTimeout(() => document.addEventListener('click', close), 10);
+    setTimeout(() => document.addEventListener('pointerdown', close, true), 10);
   }
 
   function closeHamburger() {
@@ -208,33 +209,38 @@
 
   function setupEvents() {
     let timer = null;
-    let sx = 0, sy = 0;
-    let taps = [];
+    let startX = 0;
+    let startY = 0;
 
     function isExcluded(target) {
-      return target.closest && target.closest('#zero-hamburger, .zero-ham-menu, a, button, input, textarea, select');
+      return target && target.closest && target.closest('#zero-hamburger, .zero-ham-menu, a, button, input, textarea, select');
     }
 
     function begin(x, y, target) {
       if (isExcluded(target)) return;
-      sx = x; sy = y;
+      startX = x;
+      startY = y;
       clearTimeout(timer);
-      timer = setTimeout(() => openRadial(sx, sy), 400);
+      timer = setTimeout(() => openRadial(startX, startY), 400);
     }
 
     function move(x, y) {
-      if (timer && Math.hypot(x - sx, y - sy) > 25) {
+      if (timer && Math.hypot(x - startX, y - startY) > 25) {
         clearTimeout(timer);
         timer = null;
       }
     }
 
-    function end() { clearTimeout(timer); timer = null; }
+    function end() {
+      clearTimeout(timer);
+      timer = null;
+    }
 
     document.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       begin(e.clientX, e.clientY, e.target);
     }, true);
+
     document.addEventListener('pointermove', e => move(e.clientX, e.clientY), true);
     document.addEventListener('pointerup', end, true);
     document.addEventListener('pointercancel', end, true);
@@ -245,23 +251,10 @@
       openRadial(e.clientX, e.clientY);
     }, true);
 
-    document.addEventListener('touchend', e => {
-      if (e.changedTouches.length !== 1) return;
-      if (isExcluded(e.target)) return;
-      const now = Date.now();
-      taps.push(now);
-      taps = taps.filter(t => now - t < 450);
-      if (taps.length >= 3) {
-        taps = [];
-        const t = e.changedTouches[0];
-        openRadial(t.clientX, t.clientY);
-      }
-    }, { capture: true, passive: true });
-
-    document.getElementById('zero-hamburger').onclick = e => {
+    document.getElementById('zero-hamburger').addEventListener('click', e => {
       e.stopPropagation();
       openHamburger();
-    };
+    });
   }
 
   async function init() {
