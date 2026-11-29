@@ -4,14 +4,16 @@
   let pages = [];
   let radialOpen = false;
   let hamburgerOpen = false;
+  let radialCloseHandler = null;
+  let hamburgerCloseHandler = null;
 
   async function loadSitemap() {
     try {
-      const res = await fetch('sitemap-zero.json');
-      if (!res.ok) throw new Error('Sitemap load failed');
-      const data = await res.json();
-      pages = data.pages || [];
-    } catch {
+      const response = await fetch('sitemap-zero.json');
+      if (!response.ok) throw new Error('Sitemap request failed');
+      const data = await response.json();
+      pages = Array.isArray(data.pages) ? data.pages : [];
+    } catch (error) {
       pages = [
         { title: 'トップ', url: '/' },
         { title: '作品検索データベース', url: '/search.html' },
@@ -25,235 +27,212 @@
   function createHiddenNav() {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'サイトナビゲーション');
-    nav.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
-    pages.forEach(p => {
-      const a = document.createElement('a');
-      a.href = p.url;
-      a.textContent = p.title;
-      if (p.external) a.target = '_blank';
-      nav.appendChild(a);
+    nav.className = 'visually-hidden';
+    pages.forEach(page => {
+      const link = document.createElement('a');
+      link.href = page.url;
+      link.textContent = page.title;
+      if (page.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      nav.appendChild(link);
     });
     document.body.appendChild(nav);
   }
 
   function createUI() {
-    const style = document.createElement('style');
-    style.textContent = `
-      #zero-hamburger {
-        position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 9999;
-        width: 3.25rem; height: 3.25rem; border-radius: 50%;
-        border: 1px solid rgba(255,255,255,0.25);
-        background: rgba(20,20,28,0.94); color: #fff; font-size: 1.45rem;
-        cursor: pointer; backdrop-filter: blur(10px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-        touch-action: manipulation;
-      }
-      .zero-ham-menu {
-        position: fixed; bottom: 5.15rem; right: 1.2rem; z-index: 9999;
-        background: rgba(18,18,26,0.97); border-radius: 14px; min-width: 220px;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.55); overflow: hidden;
-        transform: scale(0.85); opacity: 0; pointer-events: none;
-        transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-        transform-origin: bottom right;
-      }
-      .zero-ham-menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
-      .zero-ham-menu a, .zero-ham-menu button {
-        display: block; width: 100%; padding: 0.8rem 1.2rem;
-        color: #f0e6ff; text-decoration: none; font-size: 0.9rem;
-        background: transparent; border: none; text-align: left; cursor: pointer;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-      }
-      .zero-ham-menu a:hover, .zero-ham-menu button:hover { background: rgba(155,126,217,0.35); }
-      .zero-radial {
-        position: fixed; left: 0; top: 0; width: 1px; height: 1px;
-        z-index: 10000; pointer-events: none;
-      }
-      .zero-radial .item {
-        position: fixed; width: 78px; height: 78px;
-        border-radius: 50%; background: rgba(20,20,28,0.96); color: #f0e6ff;
-        display: flex; align-items: center; justify-content: center;
-        text-align: center; font-size: 0.68rem; line-height: 1.2;
-        text-decoration: none; cursor: pointer;
-        pointer-events: auto; border: 1px solid rgba(212,196,240,0.5);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-        opacity: 0; transform: translate(-50%, -50%) scale(0);
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s;
-        touch-action: manipulation;
-        user-select: none;
-      }
-      .zero-radial.open .item { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      .zero-radial .item:hover, .zero-radial .item:focus-visible { background: #9b7ed9; color: #fff; }
-      .zero-help-overlay {
-        position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-        z-index: 10001; display: flex; align-items: center; justify-content: center;
-        opacity: 0; pointer-events: none; transition: opacity 0.3s;
-      }
-      .zero-help-overlay.open { opacity: 1; pointer-events: auto; }
-      .zero-help-box {
-        background: #16161e; color: #f0e6ff; padding: 1.8rem; border-radius: 16px;
-        max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      }
-      .zero-help-box h3 { margin: 0 0 1rem; color: #d4c4f0; }
-      .zero-help-box p { margin: 0.6rem 0; font-size: 0.92rem; line-height: 1.6; }
-      .zero-help-box button {
-        margin-top: 1.2rem; background: #9b7ed9; color: #fff; border: none;
-        padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer;
-      }
-    `;
-    document.head.appendChild(style);
+    const navStyle = document.createElement('style');
+    navStyle.textContent = '.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}';
+    document.head.appendChild(navStyle);
 
-    const ham = document.createElement('button');
-    ham.id = 'zero-hamburger';
-    ham.textContent = '☰';
-    ham.setAttribute('aria-label', 'メニュー');
-    document.body.appendChild(ham);
+    const button = document.createElement('button');
+    button.id = 'zero-hamburger';
+    button.type = 'button';
+    button.textContent = '☰';
+    button.setAttribute('aria-label', 'サイトメニューを開く');
+    button.setAttribute('aria-expanded', 'false');
+    document.body.appendChild(button);
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      openHamburger();
+    });
   }
 
   function showHelp(firstTime = false) {
     const overlay = document.createElement('div');
     overlay.className = 'zero-help-overlay';
-    overlay.innerHTML = `
-      <div class="zero-help-box">
-        <h3>メニューの使い方</h3>
-        <p><strong>放射状メニュー</strong><br>画面の空いている場所を長押し、またはマウスを右クリックすると開きます。</p>
-        <p><strong>ハンバーガー</strong>：右下の☰からも開けます。</p>
-        <button type="button">わかった</button>
-      </div>
-    `;
+    overlay.innerHTML = '<div class="zero-help-box" role="dialog" aria-modal="true" aria-labelledby="zero-help-title"><h3 id="zero-help-title">メニューの使い方</h3><p><strong>指でもマウスでも</strong>、画面の空いている場所を長押しすると放射状メニューが開きます。マウスは右クリックでも開けます。</p><p>右下のメニューボタンからも、いつでもページ一覧を開けます。</p><button type="button">わかった</button></div>';
     document.body.appendChild(overlay);
     requestAnimationFrame(() => overlay.classList.add('open'));
     const close = () => {
       overlay.classList.remove('open');
-      setTimeout(() => overlay.remove(), 300);
-      if (firstTime) localStorage.setItem('zero-ui-seen', '1');
+      setTimeout(() => overlay.remove(), 280);
+      if (firstTime) {
+        try { localStorage.setItem('zero-ui-seen', '1'); } catch (error) { /* storage may be unavailable */ }
+      }
     };
-    overlay.queryCommandEnabled = false;
-    overlay.querySelector('button').onclick = close;
-    overlay.onclick = e => { if (e.target === overlay) close(); };
+    overlay.querySelector('button').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    document.addEventListener('keydown', function onKey(event) {
+      if (event.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
+    });
+  }
+
+  function closeRadial() {
+    const radial = document.querySelector('.zero-radial');
+    if (radial) {
+      radial.classList.remove('open');
+      setTimeout(() => radial.remove(), 320);
+    }
+    if (radialCloseHandler) {
+      document.removeEventListener('pointerdown', radialCloseHandler, true);
+      radialCloseHandler = null;
+    }
+    radialOpen = false;
   }
 
   function openRadial(x, y) {
-    if (radialOpen) return;
+    if (radialOpen || !pages.length) return;
     closeHamburger();
     radialOpen = true;
 
     const container = document.createElement('div');
     container.className = 'zero-radial';
+    container.setAttribute('role', 'navigation');
+    container.setAttribute('aria-label', 'サイトナビゲーション');
     document.body.appendChild(container);
 
-    const radius = Math.min(120, window.innerWidth * 0.3);
     const count = Math.min(pages.length, 6);
+    const radius = Math.max(78, Math.min(132, Math.min(window.innerWidth, window.innerHeight) * .27));
+    const itemRadius = window.innerWidth <= 420 ? 40 : 47;
     const step = (Math.PI * 2) / count;
+    const safeX = Math.max(itemRadius + 8, Math.min(window.innerWidth - itemRadius - 8, x));
+    const safeY = Math.max(itemRadius + 8, Math.min(window.innerHeight - itemRadius - 8, y));
 
-    pages.slice(0, count).forEach((p, i) => {
-      const ang = step * i - Math.PI / 2;
-      let px = x + Math.cos(ang) * radius;
-      let py = y + Math.sin(ang) * radius;
-      px = Math.max(48, Math.min(window.innerWidth - 48, px));
-      py = Math.max(48, Math.min(window.innerHeight - 48, py));
-
-      const item = document.createElement('a');
-      item.className = 'item';
-      item.href = p.url;
-      item.textContent = p.title;
-      if (p.external) item.target = '_blank';
-      item.style.left = px + 'px';
-      item.style.top = py + 'px';
-      item.style.transitionDelay = (i * 0.04) + 's';
-      container.appendChild(item);
+    pages.slice(0, count).forEach((page, index) => {
+      const angle = step * index - Math.PI / 2;
+      const px = Math.max(itemRadius + 8, Math.min(window.innerWidth - itemRadius - 8, safeX + Math.cos(angle) * radius));
+      const py = Math.max(itemRadius + 8, Math.min(window.innerHeight - itemRadius - 8, safeY + Math.sin(angle) * radius));
+      const link = document.createElement('a');
+      link.className = 'item';
+      link.href = page.url;
+      link.textContent = page.title;
+      link.setAttribute('aria-label', page.title);
+      if (page.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      link.style.left = `${px}px`;
+      link.style.top = `${py}px`;
+      link.style.transitionDelay = `${index * 35}ms`;
+      container.appendChild(link);
     });
 
     requestAnimationFrame(() => container.classList.add('open'));
-
-    const close = (e) => {
-      if (e && e.target && e.target.closest('.item')) return;
-      container.classList.remove('open');
-      setTimeout(() => container.remove(), 280);
-      radialOpen = false;
-      document.removeEventListener('pointerdown', close);
+    radialCloseHandler = event => {
+      if (event.target.closest && event.target.closest('.zero-radial .item')) return;
+      closeRadial();
     };
-    setTimeout(() => document.addEventListener('pointerdown', close, true), 120);
+    setTimeout(() => {
+      if (radialOpen && radialCloseHandler) document.addEventListener('pointerdown', radialCloseHandler, true);
+    }, 100);
+  }
+
+  function closeHamburger() {
+    const menu = document.querySelector('.zero-ham-menu');
+    if (menu) {
+      menu.classList.remove('open');
+      setTimeout(() => menu.remove(), 240);
+    }
+    if (hamburgerCloseHandler) {
+      document.removeEventListener('pointerdown', hamburgerCloseHandler, true);
+      hamburgerCloseHandler = null;
+    }
+    hamburgerOpen = false;
+    const trigger = document.getElementById('zero-hamburger');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
   }
 
   function openHamburger() {
     if (hamburgerOpen) { closeHamburger(); return; }
-    document.querySelectorAll('.zero-radial').forEach(el => el.remove());
-    radialOpen = false;
+    closeRadial();
     hamburgerOpen = true;
+    const trigger = document.getElementById('zero-hamburger');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
 
-    const menu = document.createElement('div');
+    const menu = document.createElement('nav');
     menu.className = 'zero-ham-menu';
-    menu.innerHTML = pages.map(p =>
-      `<a href="${p.url}" ${p.external ? 'target="_blank"' : ''}>${p.title}</a>`
-    ).join('') + '<button type="button" id="zero-help-btn">ヘルプ</button>';
+    menu.setAttribute('aria-label', 'サイトメニュー');
+    pages.forEach(page => {
+      const link = document.createElement('a');
+      link.href = page.url;
+      link.textContent = page.title;
+      if (page.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      menu.appendChild(link);
+    });
+    const help = document.createElement('button');
+    help.type = 'button';
+    help.textContent = 'メニューの使い方';
+    help.addEventListener('click', () => { closeHamburger(); showHelp(); });
+    menu.appendChild(help);
     document.body.appendChild(menu);
     requestAnimationFrame(() => menu.classList.add('open'));
-    menu.querySelector('#zero-help-btn').onclick = () => { closeHamburger(); showHelp(); };
 
-    const close = (e) => {
-      if (!menu.contains(e.target) && e.target.id !== 'zero-hamburger') {
-        closeHamburger();
-        document.removeEventListener('pointerdown', close);
-      }
+    hamburgerCloseHandler = event => {
+      if (!menu.contains(event.target) && event.target !== trigger) closeHamburger();
     };
-    setTimeout(() => document.addEventListener('pointerdown', close, true), 10);
-  }
-
-  function closeHamburger() {
-    document.querySelectorAll('.zero-ham-menu').forEach(el => {
-      el.classList.remove('open');
-      setTimeout(() => el.remove(), 250);
-    });
-    hamburgerOpen = false;
+    setTimeout(() => {
+      if (hamburgerOpen && hamburgerCloseHandler) document.addEventListener('pointerdown', hamburgerCloseHandler, true);
+    }, 50);
   }
 
   function setupEvents() {
-    let timer = null;
+    let pressTimer = null;
     let startX = 0;
     let startY = 0;
+    let activePointerId = null;
+    let openedByPress = false;
 
-    function isExcluded(target) {
-      return target && target.closest && target.closest('#zero-hamburger, .zero-ham-menu, a, button, input, textarea, select');
+    function excluded(target) {
+      return Boolean(target && target.closest && target.closest('#zero-hamburger, .zero-ham-menu, .zero-radial, a, button, input, textarea, select, label'));
+    }
+    function clearPress() {
+      if (pressTimer) clearTimeout(pressTimer);
+      pressTimer = null;
+      activePointerId = null;
     }
 
-    function begin(x, y, target) {
-      if (isExcluded(target)) return;
-      startX = x;
-      startY = y;
-      clearTimeout(timer);
-      timer = setTimeout(() => openRadial(startX, startY), 400);
-    }
-
-    function move(x, y) {
-      if (timer && Math.hypot(x - startX, y - startY) > 25) {
-        clearTimeout(timer);
-        timer = null;
-      }
-    }
-
-    function end() {
-      clearTimeout(timer);
-      timer = null;
-    }
-
-    document.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      begin(e.clientX, e.clientY, e.target);
+    document.addEventListener('pointerdown', event => {
+      if (event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0) || excluded(event.target)) return;
+      startX = event.clientX;
+      startY = event.clientY;
+      activePointerId = event.pointerId;
+      openedByPress = false;
+      clearPress();
+      activePointerId = event.pointerId;
+      pressTimer = setTimeout(() => {
+        openedByPress = true;
+        openRadial(startX, startY);
+      }, 450);
     }, true);
 
-    document.addEventListener('pointermove', e => move(e.clientX, e.clientY), true);
-    document.addEventListener('pointerup', end, true);
-    document.addEventListener('pointercancel', end, true);
+    document.addEventListener('pointermove', event => {
+      if (activePointerId !== event.pointerId || !pressTimer) return;
+      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 14) clearPress();
+    }, true);
+    document.addEventListener('pointerup', clearPress, true);
+    document.addEventListener('pointercancel', clearPress, true);
 
-    document.addEventListener('contextmenu', e => {
-      if (isExcluded(e.target)) return;
-      e.preventDefault();
-      openRadial(e.clientX, e.clientY);
+    document.addEventListener('contextmenu', event => {
+      if (excluded(event.target)) return;
+      event.preventDefault();
+      openRadial(event.clientX, event.clientY);
     }, true);
 
-    document.getElementById('zero-hamburger').addEventListener('click', e => {
-      e.stopPropagation();
-      openHamburger();
+    document.addEventListener('click', event => {
+      if (!openedByPress) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openedByPress = false;
+    }, true);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { closeRadial(); closeHamburger(); }
     });
   }
 
@@ -262,14 +241,11 @@
     createHiddenNav();
     createUI();
     setupEvents();
-    if (!localStorage.getItem('zero-ui-seen')) {
-      setTimeout(() => showHelp(true), 600);
-    }
+    let hasSeen = false;
+    try { hasSeen = localStorage.getItem('zero-ui-seen') === '1'; } catch (error) { hasSeen = true; }
+    if (!hasSeen) setTimeout(() => showHelp(true), 900);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();
