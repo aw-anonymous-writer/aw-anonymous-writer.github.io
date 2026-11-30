@@ -1,60 +1,26 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#20172f">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#20172f">
   <meta name="description" content="タイトル、ジャンル、タグ、あらすじから、次に読む物語を見つける作品アーカイブ。">
   <title>作品アーカイブ｜匿名の作家さん</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=11">
-  <link rel="stylesheet" href="css/search.css?v=1">
+  <link rel="stylesheet" href="css/main.css?v=13"><link rel="stylesheet" href="css/editorial.css?v=2"><link rel="stylesheet" href="css/search.css?v=2"><link rel="stylesheet" href="css/experience.css?v=1">
 </head>
 <body class="search-page">
   <header class="archive-header">
-    <nav class="top-nav" aria-label="メインナビゲーション">
-      <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a>
-      <div class="nav-links"><a href="index.html#works">作品</a><a href="index.html#about">プロフィール</a></div>
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="テーマ切り替え">☀</button>
-    </nav>
-    <div class="archive-heading">
-      <p class="archive-eyebrow"><span></span> THE STORY ARCHIVE <span></span></p>
-      <h1>物語を、<em>見つけよう。</em></h1>
-      <p>気分やキーワードから、次に読みたい一冊へ。</p>
-      <div class="archive-stats" aria-label="アーカイブ情報"><span class="archive-stat-icon">✳</span><span><strong id="archive-total">—</strong> STORIES</span><i></i><span>作品データベース</span></div>
-    </div>
+    <nav class="editorial-nav" aria-label="メインナビゲーション"><a class="editorial-brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a><div class="editorial-nav-links"><a href="index.html#works">作品</a><a href="index.html#about">作家について</a><a href="id-system.html">管理番号について</a></div><a class="nav-search-strong" href="search.html" aria-current="page"><span class="nav-search-icon" aria-hidden="true">⌕</span>作品を探す<span aria-hidden="true">↗</span></a><button id="theme-toggle" class="theme-btn" type="button" aria-label="テーマ切り替え">☀</button></nav>
+    <div class="archive-heading"><p class="archive-eyebrow"><span></span> THE STORY ARCHIVE <span></span></p><h1>物語を、<em>見つけよう。</em></h1><p>気分やキーワードから、次に読みたい一冊へ。</p><div class="archive-stats" aria-label="アーカイブ情報"><span class="archive-stat-icon">✳</span><span><strong id="archive-total">—</strong> STORIES</span><i></i><span>作品データベース</span></div></div>
     <span class="archive-ornament ornament-one" aria-hidden="true">✳</span><span class="archive-ornament ornament-two" aria-hidden="true">✦</span>
   </header>
-
   <main class="archive-main">
     <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">ホーム</a><span aria-hidden="true">／</span><span aria-current="page">作品アーカイブ</span></nav>
-    <section class="archive-panel" aria-labelledby="search-heading">
-      <div class="search-intro"><div><p class="eyebrow">FIND YOUR NEXT STORY</p><h2 id="search-heading">どんな物語をお探しですか？</h2></div><p class="search-intro-note">複数のキーワードも検索できます</p></div>
-      <label class="search-box" for="search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" placeholder="タイトル、タグ、ジャンル、あらすじ…" autocomplete="off" aria-describedby="search-hint"><kbd>/</kbd><button class="clear-search" id="clear-search" type="button" aria-label="検索語を消去" hidden>×</button></label>
-      <p class="search-hint" id="search-hint">スペース区切りで複数条件を指定。漢字・かなの表記ゆれにも対応します。</p>
-      <div class="filter-heading"><span>検索する項目</span><button type="button" id="reset-filters">すべて選択</button></div>
-      <div class="filters" id="filters" role="group" aria-label="検索する項目">
-        <button type="button" data-filter="title" class="on" aria-pressed="true">タイトル</button>
-        <button type="button" data-filter="tags" class="on" aria-pressed="true">タグ</button>
-        <button type="button" data-filter="genre" class="on" aria-pressed="true">ジャンル</button>
-        <button type="button" data-filter="intro" class="on" aria-pressed="true">あらすじ・紹介文</button>
-        <button type="button" data-filter="meta" class="on" aria-pressed="true">作品番号・状態</button>
-      </div>
-      <div class="quick-searches" aria-label="人気の検索キーワード"><span>気分から探す</span><button type="button" data-query="ラブコメ">ラブコメ</button><button type="button" data-query="ファンタジー">ファンタジー</button><button type="button" data-query="幼馴染">幼馴染</button><button type="button" data-query="主人公最強">主人公最強</button></div>
-    </section>
-
-    <section class="archive-results" aria-labelledby="results-heading">
-      <div class="results-toolbar"><div><p class="eyebrow">CURATED COLLECTION</p><h2 id="results-heading">作品一覧</h2></div><div class="results-tools"><label class="status-filter" for="status-filter"><span>状態</span><select id="status-filter"><option value="">すべて</option></select></label><label class="sort-control" for="sort"><span>並び替え</span><select id="sort"><option value="relevance">おすすめ順</option><option value="title">タイトル順</option><option value="id">作品番号順</option><option value="status">状態順</option></select></label></div></div>
-      <div id="results" class="result-grid" aria-live="polite" aria-busy="true"><div class="loading-state"><span class="loading-mark">✳</span><p>物語を集めています…</p></div></div>
-    </section>
+    <section class="archive-panel reveal" aria-labelledby="search-heading"><div class="search-intro"><div><p class="eyebrow">FIND YOUR NEXT STORY</p><h2 id="search-heading">どんな物語をお探しですか？</h2></div><p class="search-intro-note">複数のキーワードも検索できます</p></div><label class="search-box" for="search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" placeholder="タイトル、タグ、ジャンル、あらすじ…" autocomplete="off" aria-describedby="search-hint"><kbd>/</kbd><button class="clear-search" id="clear-search" type="button" aria-label="検索語を消去" hidden>×</button></label><p class="search-hint" id="search-hint">スペース区切りで複数条件を指定。漢字・かなの表記ゆれにも対応します。</p><div class="filter-heading"><span>検索する項目</span><button type="button" id="reset-filters">すべて選択</button></div><div class="filters" id="filters" role="group" aria-label="検索する項目"><button type="button" data-filter="title" class="on" aria-pressed="true">タイトル</button><button type="button" data-filter="tags" class="on" aria-pressed="true">タグ</button><button type="button" data-filter="genre" class="on" aria-pressed="true">ジャンル</button><button type="button" data-filter="intro" class="on" aria-pressed="true">あらすじ・紹介文</button><button type="button" data-filter="meta" class="on" aria-pressed="true">作品番号・状態</button></div><div class="quick-searches" aria-label="人気の検索キーワード"><span>気分から探す</span><button type="button" data-query="ラブコメ">ラブコメ</button><button type="button" data-query="ファンタジー">ファンタジー</button><button type="button" data-query="幼馴染">幼馴染</button><button type="button" data-query="主人公最強">主人公最強</button></div></section>
+    <section class="archive-results reveal" aria-labelledby="results-heading"><div class="results-toolbar"><div><p class="eyebrow">CURATED COLLECTION</p><h2 id="results-heading">作品一覧</h2></div><div class="results-tools"><label class="status-filter" for="status-filter"><span>状態</span><select id="status-filter"><option value="">すべて</option></select></label><label class="sort-control" for="sort"><span>並び替え</span><select id="sort"><option value="relevance">おすすめ順</option><option value="title">タイトル順</option><option value="id">作品番号順</option><option value="status">状態順</option></select></label></div></div><div id="results" class="result-grid" aria-live="polite" aria-busy="true"><div class="loading-state"><span class="loading-mark">✳</span><p>物語を集めています…</p></div></div></section>
     <aside class="archive-note"><span>✦</span><p>作品データは随時更新されます。気になる作品は各作品ページで最新情報をご確認ください。</p><a href="id-system.html">管理番号について ↗</a></aside>
   </main>
-
   <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">AW</span><p>匿名の作家さん</p></div><p class="footer-tag">Fantasy × Romance × Comedy</p><p class="footer-data">作品データ：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank" rel="noopener noreferrer">novels_lists</a></p><small>© 2026 Anonymous Writer</small></footer>
-  <script src="js/theme.js"></script>
-  <script src="js/search.js?v=11"></script>
-  <script src="zero-ui.js?v=11" defer></script>
+  <script src="js/theme.js"></script><script src="js/search.js?v=11"></script><script src="js/motion.js" defer></script><script src="zero-ui.js?v=13" defer></script>
 </body>
 </html>
