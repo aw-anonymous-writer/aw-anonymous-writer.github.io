@@ -3,62 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171126">
-  <title>匿名の作家さん｜幻想と恋の物語</title>
-  <meta name="description" content="ファンタジーとラブコメを紡ぐ、匿名の作家さんの公式サイト。">
+  <meta name="theme-color" content="#211a2c">
+  <title>匿名の作家さん｜物語の向こう側へ</title>
+  <meta name="description" content="ファンタジーとラブコメを紡ぐ、匿名の作家さんの公式サイト。作品一覧と検索データベースはこちら。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=12">
+  <link rel="stylesheet" href="css/editorial.css?v=1">
 </head>
-<body class="home-page">
-  <header class="hero hero-home">
-    <nav class="top-nav" aria-label="メインナビゲーション">
-      <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a>
-      <div class="nav-links"><a href="#works">作品</a><a href="#about">プロフィール</a><a class="nav-search" href="search.html">作品を検索 <span>↗</span></a></div>
-      <button id="theme-toggle" class="theme-btn" aria-label="テーマ切り替え">☀</button>
+<body class="editorial-home">
+  <header class="editorial-hero">
+    <nav class="editorial-nav" aria-label="メインナビゲーション">
+      <a class="editorial-brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a>
+      <div class="editorial-nav-links"><a href="#works">作品</a><a href="#about">作家について</a><a href="id-system.html">管理番号</a></div>
+      <a class="nav-search-strong" href="search.html"><span class="nav-search-icon" aria-hidden="true">⌕</span>作品を探す<span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="テーマ切り替え">☀</button>
     </nav>
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="hero-inner">
-      <p class="hero-kicker"><span></span> ANONYMOUS WRITER <span></span></p>
-      <h1>ここではない、<br><em>どこかの物語。</em></h1>
-      <p class="tagline">幻想と恋の駆け引きを、カクヨムで。</p>
-      <div class="hero-actions"><a class="button button-primary" href="https://kakuyomu.jp/users/anonymous-writer" target="_blank" rel="noopener noreferrer">カクヨムで読む <span>↗</span></a><a class="button button-glass" href="#works">作品一覧 <span>↓</span></a></div>
+    <div class="hero-backdrop" aria-hidden="true"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✦</span><span class="hero-vertical">STORIES BEYOND THE ORDINARY</span></div>
+    <div class="hero-copy">
+      <p class="hero-label"><span></span> ANONYMOUS WRITER / OFFICIAL SITE</p>
+      <h1>まだ知らない<br><em>物語の向こう側へ。</em></h1>
+      <p class="hero-description">胸が高鳴る冒険も、心ほどける恋も。<br>ここではないどこかの物語を、あなたに。</p>
+      <div class="hero-cta-row"><a class="hero-cta hero-cta-primary" href="search.html"><span class="cta-symbol">⌕</span><span><small>次に読む一冊を見つける</small><strong>作品アーカイブを探す</strong></span><b aria-hidden="true">↗</b></a><a class="hero-cta hero-cta-secondary" href="#works">掲載作品を見る <span aria-hidden="true">↓</span></a></div>
+      <p class="hero-footnote">FANTASY <i>✦</i> ROMANCE <i>✦</i> COMEDY</p>
     </div>
-    <aside class="hero-editorial" aria-label="掲載作品"><span>FEATURED NOVEL</span><strong>AWN—0001</strong><p>てくてくダンジョン</p></aside>
-    <div class="hero-scroll" aria-hidden="true"><span></span><b>SCROLL</b></div>
+    <a class="hero-feature" href="https://aw-anonymous-writer.github.io/tekuteku_dungeon/" aria-label="AWN-0001-A てくてくダンジョン 特設サイト">
+      <span class="feature-overline">FEATURED STORY <b>01 / 02</b></span><span class="feature-moon" aria-hidden="true">☾</span><span class="feature-id">AWN—0001—A</span><strong>てくてく<br>ダンジョン</strong><span class="feature-caption">世界最難関ダンジョンの正体は、<br>おとなしいけど激重な美少女。</span><span class="feature-link">物語の入口へ <b>↗</b></span>
+    </a>
+    <div class="hero-scroll-cue"><span></span> SCROLL TO DISCOVER</div>
   </header>
-
   <main>
-    <section class="story-strip" aria-label="作風"><p>FANTASY</p><span>✦</span><p>ROMANCE</p><span>✦</span><p>COMEDY</p><span>✦</span><p>ADVENTURE</p></section>
-
-    <section class="intro section-wrap" id="about">
-      <div class="section-index">01</div>
-      <div class="intro-heading"><p class="eyebrow">WELCOME</p><h2>物語の入口へ、<br>ようこそ。</h2></div>
-      <div class="intro-copy"><p class="lead">ファンタジーとラブコメが大好きな、読み専出身の学生作家です。</p><p>魔法や占い、ごっこ遊びのような想像力と、胸がきゅっとする恋模様を文字にしています。ここにあるのは、甘酸っぱくて、少し不思議な物語の入口。</p></div>
+    <section class="intro-editorial" id="about"><div class="editorial-section-label"><span>01</span> A NOTE FROM THE AUTHOR</div><div class="intro-editorial-body"><h2>物語は、<br><em>想像するところから。</em></h2><div><p class="intro-lead">ファンタジーとラブコメが大好きな、読み専出身の学生作家です。</p><p>魔法や占い、ごっこ遊びのような想像力と、胸がきゅっとする恋模様を文字にしています。甘酸っぱくて、少し不思議な物語の入口を、どうぞゆっくりお楽しみください。</p><a class="inline-link" href="https://kakuyomu.jp/users/anonymous-writer" target="_blank" rel="noopener noreferrer">カクヨムのプロフィール <span>↗</span></a></div></div></section>
+    <section class="works-editorial" id="works"><div class="works-heading"><div><p class="editorial-kicker">THE COLLECTION</p><h2>物語の目録<span>.</span></h2><p>それぞれ違う世界へ、ページをめくる。</p></div><a class="catalog-link" href="search.html"><span class="catalog-icon">⌕</span><span><small>タイトル・ジャンル・タグから</small><strong>作品を検索する</strong></span><b>↗</b></a></div>
+      <article class="editorial-work work-one"><div class="work-art art-dungeon"><span class="art-index">STORY 001</span><span class="art-planet" aria-hidden="true">◒</span><span class="art-bottom-id">AWN — 0001 — A</span></div><div class="editorial-work-copy"><div class="work-meta"><span class="work-status-dot"></span>連載中 <i>·</i> 現代ファンタジー</div><p class="work-number">AWN-0001-A</p><h3>世界最難関のダンジョンが、<br>なぜかてくてくついてくる</h3><p class="work-subtitle">〜世界中から恐れられていたダンジョンの正体は、おとなしいけどヤンデレな美少女でした〜</p><p class="work-pitch">消えたダンジョンは、俺の後ろを歩く激重美少女でした。</p><div class="work-tags"><span>ダンジョン</span><span>ヤンデレ</span><span>ラブコメ</span><span>主人公最強</span></div><div class="work-actions"><a class="work-action-primary" href="https://kakuyomu.jp/works/11054822667900638036" target="_blank" rel="noopener noreferrer">カクヨムで読む <span>↗</span></a><a class="work-action-secondary" href="https://aw-anonymous-writer.github.io/tekuteku_dungeon/">特設サイト <span>↗</span></a></div></div></article>
+      <article class="editorial-work work-two"><div class="work-art art-guardian"><span class="art-index">STORY 002</span><span class="art-planet" aria-hidden="true">✧</span><span class="art-bottom-id">AWN — 0002 — A</span></div><div class="editorial-work-copy"><div class="work-meta planning-meta"><span class="work-status-dot"></span>構想中 <i>·</i> 現代異能ファンタジー</div><p class="work-number">AWN-0002-A</p><h3>日本の全権限を持つ高校生、<br>監視役の金髪幼馴染にツンデレられる</h3><p class="work-subtitle">非公開憲法・特例国家保全士の日常</p><p class="work-pitch">秘密の異能と怪異を守る、特例国家保全士の物語。</p><div class="work-tags"><span>異能</span><span>ツンデレ</span><span>幼馴染</span><span>バディ</span></div><div class="work-actions"><a class="work-action-secondary" href="https://aw-anonymous-writer.github.io/tokurei-hozen/">特設サイトを見る <span>↗</span></a></div></div></article>
     </section>
-
-    <section class="works-section section-wrap" id="works">
-      <div class="section-heading"><div class="section-index">02</div><div><p class="eyebrow">NOVEL COLLECTION</p><h2>作品一覧</h2></div><a class="text-link" href="search.html">データベースで探す <span>↗</span></a></div>
-
-      <article class="work-feature featured-primary">
-        <a class="work-cover dungeon-cover" href="https://aw-anonymous-writer.github.io/tekuteku_dungeon/"><span class="cover-label">SERIES<br><b>AWN—0001</b></span><span class="cover-moon">☾</span><span class="cover-symbol">✦</span><span class="cover-title">てくてく<br><strong>ダンジョン</strong></span></a>
-        <div class="work-content"><p class="work-status"><span></span>連載中　 / 　現代ファンタジー×ラブコメ</p><p class="work-id">AWN-0001-A</p><h3><a href="https://aw-anonymous-writer.github.io/tekuteku_dungeon/">世界最難関のダンジョンが、<br>なぜかてくてくついてくる</a></h3><p class="work-catch">消えたダンジョンは、俺の後ろを歩く激重美少女でした。</p><p class="work-description">スキルを封印した最底辺探索者の後ろを、世界最難関ダンジョンの化身がついてくる。冒険の先に待つのは、とびきり一途な恋かもしれない。</p><div class="tags"><span>ダンジョン</span><span>ヤンデレ</span><span>主人公最強</span><span>幼馴染</span></div><div class="work-actions"><a class="button button-primary" href="https://kakuyomu.jp/works/11054822667900638036" target="_blank" rel="noopener noreferrer">カクヨムで読む <span>↗</span></a><a class="button button-outline" href="https://aw-anonymous-writer.github.io/tekuteku_dungeon/">特設サイト <span>→</span></a></div></div>
-      </article>
-
-      <article class="work-feature featured-secondary">
-        <a class="work-cover guardian-cover" href="https://aw-anonymous-writer.github.io/tokurei-hozen/"><span class="cover-label">PLANNING<br><b>AWN—0002</b></span><span class="cover-moon">✧</span><span class="cover-symbol">♡</span><span class="cover-title">特例国家<br><strong>保全士</strong></span></a>
-        <div class="work-content"><p class="work-status planning"><span></span>構想中　 / 　異能×バディ×ラブコメ</p><p class="work-id">AWN-0002-A</p><h3><a href="https://aw-anonymous-writer.github.io/tokurei-hozen/">日本の全権限を持つ高校生、<br>監視役の金髪幼馴染にツンデレられる</a></h3><p class="work-catch">口うるさい監視役は、幼馴染兼、絶対に離れたくない相手。</p><p class="work-description">一般には知られていない異能や怪異を、超法規的な権限を持つ高校生と金髪幼馴染が守る。凸凹バディの裏側で、恋は静かに育っていく。</p><div class="tags"><span>異能</span><span>ツンデレ</span><span>幼馴染</span><span>バディ</span></div><div class="work-actions"><a class="button button-outline" href="https://aw-anonymous-writer.github.io/tokurei-hozen/">特設サイト <span>→</span></a></div></div>
-      </article>
-    </section>
-
-    <section class="database-banner"><div class="database-inner section-wrap"><div><p class="eyebrow">WORKS ARCHIVE</p><h2>次の物語を、探す。</h2><p>タイトル・ジャンル・タグ・紹介文から作品を検索できます。</p></div><a class="database-button" href="search.html"><span>作品検索データベース</span><b>→</b></a></div></section>
-
-    <section class="author-note section-wrap" id="author"><div class="author-monogram">AW</div><div><p class="eyebrow">ABOUT THE AUTHOR</p><h2>物語を紡ぐ人</h2><p>読み専から作家へ。昔から好きだった魔法、ごっこ遊び、想像する時間を、今は物語にして届けています。こことは違う世界で、気持ちが少し軽くなる物語に出会えますように。</p></div></section>
+    <section class="archive-callout"><div class="archive-callout-inner"><div class="archive-callout-orb" aria-hidden="true">⌕</div><div class="archive-callout-copy"><p class="editorial-kicker">YOUR NEXT FAVORITE STORY</p><h2>気分にぴったりの物語を、<br><em>見つけにいこう。</em></h2><p>タイトル・ジャンル・タグ・あらすじから、作品をまとめて検索できます。</p></div><a href="search.html" class="archive-main-button"><span><small>WORKS DATABASE</small><strong>作品アーカイブへ</strong></span><b>↗</b></a></div></section>
+    <section class="id-teaser"><div><p class="editorial-kicker">A SMALL GUIDE</p><h2>作品の「管理番号」って？</h2><p>AWNから始まる番号の意味と、作品同士のつながりをご案内します。</p></div><a href="id-system.html">番号のしくみを読む <span>↗</span></a></section>
   </main>
-
-  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">AW</span><p>匿名の作家さん</p></div><p class="footer-tag">Fantasy × Romance × Comedy</p><p class="footer-data">作品データ：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank" rel="noopener noreferrer">novels_lists</a></p><small>© 2026 Anonymous Writer</small></footer>
-  <script src="js/theme.js"></script><script src="zero-ui.js?v=9" defer></script>
+  <footer class="editorial-footer"><a class="editorial-brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a><span>FANTASY × ROMANCE × COMEDY</span><a href="search.html">作品アーカイブ ↗</a><small>© 2026 Anonymous Writer</small></footer>
+  <script src="js/theme.js"></script>
+  <script src="zero-ui.js?v=12" defer></script>
 </body>
 </html>

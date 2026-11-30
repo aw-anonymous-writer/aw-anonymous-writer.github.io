@@ -3,42 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171126">
+  <meta name="theme-color" content="#211a2c">
   <title>管理番号のしくみ｜匿名の作家さん</title>
-  <meta name="description" content="作品の検索・管理を簡単にするための固有識別子「AWN」を解説します。">
-  <link rel="stylesheet" href="css/main.css?v=10">
+  <meta name="description" content="作品を見つけ、つなぐための固有識別子 AWN の読み方を解説します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=12">
+  <link rel="stylesheet" href="css/editorial.css?v=1">
 </head>
-<body class="guide-page">
-  <header class="guide-hero">
-    <nav class="top-nav" aria-label="メインナビゲーション">
-      <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a>
-      <div class="nav-links"><a href="index.html#works">作品</a><a href="index.html#about">プロフィール</a><a class="nav-search" href="search.html">作品を検索 <span>↗</span></a></div>
-      <button id="theme-toggle" class="theme-btn" aria-label="テーマ切り替え">☀</button>
+<body class="id-editorial-page">
+  <header class="id-hero">
+    <nav class="editorial-nav" aria-label="メインナビゲーション">
+      <a class="editorial-brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a>
+      <div class="editorial-nav-links"><a href="index.html#works">作品</a><a href="index.html#about">作家について</a><a href="id-system.html" aria-current="page">管理番号</a></div>
+      <a class="nav-search-strong" href="search.html"><span class="nav-search-icon" aria-hidden="true">⌕</span>作品を探す<span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="テーマ切り替え">☀</button>
     </nav>
-    <div class="guide-orbit" aria-hidden="true"><span>AWN</span></div>
-    <div class="hero-inner"><p class="hero-kicker"><span></span> ID SYSTEM <span></span></p><h1>管理番号のしくみ</h1><p class="tagline">作品を見つけるための、名前のない星座図。</p></div>
+    <div class="id-hero-inner"><p class="hero-label"><span></span> FIELD GUIDE / 001</p><h1>物語をつなぐ、<br><em>名前のない星座図。</em></h1><p>作品を見つけやすく、関係をわかりやすく。<br>AWNの管理番号の読み方をご紹介します。</p><a class="id-hero-search" href="search.html"><span>⌕</span>この番号で作品を探す <b>↗</b></a></div>
+    <div class="id-hero-watermark" aria-hidden="true">AWN</div>
   </header>
-  <main>
-    <section class="id-showcase section-wrap">
-      <p class="eyebrow">AWN — ANONYMOUS WRITER'S NOVELS</p>
-      <div class="id-display" aria-label="AWN-0001-A"><span>AWN</span><b>-</b><strong>0001</strong><b>-</b><em>A</em></div>
-      <p class="id-summary">作品の検索および管理を簡単にするための固有識別子です。</p>
-    </section>
-
-    <section class="id-grid section-wrap">
-      <article><span class="id-number">01</span><div class="id-part">AWN</div><p class="id-title">固有識別子</p><p>「Anonymous Writer's Novels」の略。作品シリーズを一意に表します。</p></article>
-      <article><span class="id-number">02</span><div class="id-part">0001</div><p class="id-title">通し番号</p><p>作品ごとに振る4桁の番号。一次作品と二次作品でも、関連作品には同じ番号を使用します。</p></article>
-      <article><span class="id-number">03</span><div class="id-part">A</div><p class="id-title">作品区分</p><p>Aは一次作品を表します。二次作品では通し番号を変えず、アルファベットをB・Cなどに変更します。</p></article>
-    </section>
-
-    <section class="id-example section-wrap">
-      <p class="eyebrow">PRACTICAL EXAMPLE</p>
-      <h2>関連作品は、番号でつながる。</h2>
-      <div class="example-row"><div><span>一次作品</span><strong>AWN-0001-A</strong></div><i>＋</i><div><span>二次作品</span><strong>AWN-0001-B</strong></div><i>＋</i><div><span>番外・別視点</span><strong>AWN-0001-C</strong></div></div>
-      <p class="example-note">通し番号「0001」は同じまま。アルファベットだけを変更して、作品同士の関係を管理できます。</p>
-    </section>
+  <main class="id-guide-main">
+    <nav class="id-breadcrumb" aria-label="パンくず"><a href="index.html">ホーム</a><span>／</span><span>管理番号のしくみ</span></nav>
+    <section class="id-code-card"><div class="id-code-top"><span>ANONYMOUS WRITER'S NOVELS</span><span>IDENTITY / SYSTEM</span></div><div class="id-code" aria-label="AWN-0001-A"><span>AWN</span><i>-</i><strong>0001</strong><i>-</i><em>A</em></div><div class="id-code-underline"></div><p>ひとつひとつの作品に割り当てられた、固有の識別子。</p></section>
+    <section class="id-parts"><div class="id-section-heading"><p class="editorial-kicker">THREE PARTS, ONE STORY</p><h2>番号を、読み解く。</h2><p>「AWN-0001-A」は、3つの要素でできています。</p></div><div class="id-part-grid"><article class="id-part-card"><span class="id-part-index">01 <i>／ PREFIX</i></span><strong>AWN</strong><h3>シリーズの名前</h3><p>「Anonymous Writer's Novels」の略称。匿名の作家さんの作品であることを示します。</p><span class="id-part-rule"></span></article><article class="id-part-card"><span class="id-part-index">02 <i>／ NUMBER</i></span><strong>0001</strong><h3>作品の通し番号</h3><p>作品ごとに付く4桁の番号。同じ番号を持つ作品は、同じシリーズに属します。</p><span class="id-part-rule"></span></article><article class="id-part-card"><span class="id-part-index">03 <i>／ EDITION</i></span><strong>A</strong><h3>作品の区分</h3><p>Aは一次作品を表します。関連作品や二次作品は、末尾の英字で区別します。</p><span class="id-part-rule"></span></article></div></section>
+    <section class="id-family"><div class="id-family-copy"><p class="editorial-kicker">CONNECTED STORIES</p><h2>番号が同じなら、<br><em>物語の仲間。</em></h2><p>通し番号「0001」はそのままに、末尾のアルファベットで作品の種類を見分けられます。ひと目でつながりがわかる、作品のための小さな地図です。</p></div><div class="id-family-map"><div class="family-node family-main"><small>PRIMARY STORY</small><strong>AWN-0001-A</strong><span>一次作品</span></div><div class="family-connector"><i></i><i></i></div><div class="family-node"><small>RELATED STORY</small><strong>AWN-0001-B</strong><span>関連作品</span></div><div class="family-node"><small>EXTRA</small><strong>AWN-0001-C</strong><span>番外編など</span></div><div class="family-shared">共通の通し番号 <b>0001</b></div></div></section>
+    <section class="id-search-cta"><div class="id-cta-spark" aria-hidden="true">✳</div><div><p class="editorial-kicker">READY TO EXPLORE?</p><h2>番号がわかったら、<br>物語を見つけにいこう。</h2><p>作品番号・タイトル・ジャンルなどから検索できます。</p></div><a href="search.html"><span>作品アーカイブを検索</span><b>↗</b></a></section>
   </main>
-  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">AW</span><p>匿名の作家さん</p></div><p class="footer-tag">Fantasy × Romance × Comedy</p><p class="footer-data">作品データ：<a href="https://github.com/aw-anonymous-writer/novels_lists" target="_blank" rel="noopener noreferrer">novels_lists</a></p><small>© 2026 Anonymous Writer</small></footer>
-  <script src="js/theme.js"></script><script src="zero-ui.js?v=10" defer></script>
+  <footer class="editorial-footer"><a class="editorial-brand" href="index.html"><span class="brand-mark">AW</span><span>匿名の作家さん</span></a><span>FANTASY × ROMANCE × COMEDY</span><a href="search.html">作品アーカイブ ↗</a><small>© 2026 Anonymous Writer</small></footer>
+  <script src="js/theme.js"></script>
+  <script src="zero-ui.js?v=12" defer></script>
 </body>
 </html>
