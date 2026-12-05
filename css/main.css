@@ -1,10 +1,7 @@
 /*
- * Restore the complete story-first design system.
- * This pinned revision is the last intact edition of mood.css; keeping the
- * source immutable makes the recovery reproducible while the current copy is
- * repaired separately.
+ * Design system enhancements and overrides.
+ * Full base styles are now in css/mood.css.
  */
-@import url("https://raw.githubusercontent.com/aw-anonymous-writer/aw-anonymous-writer.github.io/0551278c30056230e683683c40e5b79e3488c8f5/css/mood.css");
 
 :root {
   --ink: #282236;
@@ -135,10 +132,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mood-nav-links a { white-space: nowrap; }
 .mood-home main, .mood-id main, .mood-search main { overflow: clip; }
 .mood-footer { row-gap: 12px; }
-#zero-hamburger {
-  border: 1px solid rgba(255,255,255,.4);
-  box-shadow: 0 8px 28px rgba(25, 16, 35, .25);
-}
 
 @keyframes aw-halo-breathe {
   0%, 100% { transform: scale(.96); opacity: .72; }
@@ -161,6 +154,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 680px) {
   .mood-home .id-teaser { margin-bottom: 48px; }
   .mood-home .id-teaser > a { width: 100%; justify-content: space-between; }
+  .hero-search-button { min-width: 0; width: 100%; }
+}
+@media (max-width: 390px) {
+  .hero-search-button { padding: 8px 10px; font-size: .9rem; }
+  .hero-search-button > span:first-child { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
