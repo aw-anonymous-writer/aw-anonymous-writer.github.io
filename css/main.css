@@ -152,23 +152,76 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   50% { translate: 0 -7px; }
 }
 
-/* Strong mobile layout fixes */
-@media (max-width: 680px) {
-  .mood-nav { width: calc(100% - 1.5rem) !important; height: auto !important; min-height: 68px; flex-wrap: wrap; padding: 8px 0; }
-  .mood-brand { font-size: .7rem !important; }
-  .mood-brand small { display: none; }
-  .hero-main { display: flex !important; flex-direction: column !important; width: calc(100% - 1.5rem) !important; min-height: auto !important; gap: 1.5rem !important; padding: 1rem 0 2rem !important; }
-  .hero-story-copy h1 { font-size: clamp(1.8rem, 7vw, 2.8rem) !important; }
-  .hero-main-actions { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
-  .hero-search-button { min-width: 0 !important; width: 100% !important; }
-  .featured-novel { margin-top: 1rem; }
-  .mood-home .id-teaser { margin-bottom: 48px; }
-  .mood-home .id-teaser > a { width: 100%; justify-content: space-between; }
+/* Aggressive mobile layout fixes */
+@media (max-width: 720px) {
+  .mood-nav {
+    width: calc(100% - 1rem) !important;
+    height: auto !important;
+    min-height: 60px;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 6px 0 !important;
+    gap: 6px !important;
+  }
+  .mood-brand {
+    font-size: 0.65rem !important;
+    flex: 1 1 auto;
+    max-width: 40%;
+  }
+  .mood-brand small { display: none !important; }
+  .mood-nav-toggle { order: 2; }
+  .nav-library {
+    order: 3;
+    font-size: 0.65rem !important;
+    padding: 6px 8px !important;
+  }
+  .theme-btn { order: 4; width: 32px !important; height: 32px !important; }
+  .mood-nav-links { display: none !important; }
+
+  .hero-main {
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc(100% - 1rem) !important;
+    min-height: auto !important;
+    gap: 1.2rem !important;
+    padding: 0.5rem 0 1.5rem !important;
+    align-items: stretch !important;
+  }
+  .hero-story-copy h1 {
+    font-size: clamp(1.7rem, 6.5vw, 2.6rem) !important;
+    line-height: 1.4 !important;
+  }
+  .hero-main-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .hero-search-button {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    padding: 10px 12px !important;
+    font-size: 0.85rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .hero-search-button small { font-size: 0.55rem !important; }
+  .hero-search-button strong { font-size: 0.85rem !important; }
+  .hero-scroll-link { text-align: center; margin-top: 4px; }
+
+  .featured-novel {
+    margin-top: 0.5rem !important;
+    display: block !important;
+  }
+  .novel-art, .novel-info { width: 100% !important; }
 }
-@media (max-width: 390px) {
-  .hero-search-button { padding: 8px 10px; font-size: .9rem; }
-  .hero-search-button > span:first-child { font-size: 1.5rem; }
-  .mood-nav { gap: 4px !important; }
+@media (max-width: 400px) {
+  .mood-brand { font-size: 0.58rem !important; max-width: 35%; }
+  .nav-library { font-size: 0.58rem !important; padding: 5px 6px !important; }
+  .hero-search-button { padding: 8px 10px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
