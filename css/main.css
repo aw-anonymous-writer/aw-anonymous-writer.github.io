@@ -1,7 +1,8 @@
 /*
  * Design system enhancements and overrides.
- * Full base styles are now in css/mood.css.
+ * Full base styles are loaded from the last intact edition for reliability.
  */
+@import url("https://raw.githubusercontent.com/aw-anonymous-writer/aw-anonymous-writer.github.io/0551278c30056230e683683c40e5b79e3488c8f5/css/mood.css");
 
 :root {
   --ink: #282236;
