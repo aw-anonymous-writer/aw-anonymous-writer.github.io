@@ -152,14 +152,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   50% { translate: 0 -7px; }
 }
 
+/* Strong mobile layout fixes */
 @media (max-width: 680px) {
+  .mood-nav { width: calc(100% - 1.5rem) !important; height: auto !important; min-height: 68px; flex-wrap: wrap; padding: 8px 0; }
+  .mood-brand { font-size: .7rem !important; }
+  .mood-brand small { display: none; }
+  .hero-main { display: flex !important; flex-direction: column !important; width: calc(100% - 1.5rem) !important; min-height: auto !important; gap: 1.5rem !important; padding: 1rem 0 2rem !important; }
+  .hero-story-copy h1 { font-size: clamp(1.8rem, 7vw, 2.8rem) !important; }
+  .hero-main-actions { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+  .hero-search-button { min-width: 0 !important; width: 100% !important; }
+  .featured-novel { margin-top: 1rem; }
   .mood-home .id-teaser { margin-bottom: 48px; }
   .mood-home .id-teaser > a { width: 100%; justify-content: space-between; }
-  .hero-search-button { min-width: 0; width: 100%; }
 }
 @media (max-width: 390px) {
   .hero-search-button { padding: 8px 10px; font-size: .9rem; }
   .hero-search-button > span:first-child { font-size: 1.5rem; }
+  .mood-nav { gap: 4px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
