@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>管理番号 | 匿名の作家さん</title>
+  <title>管理番号について | 匿名の作家さん</title>
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -20,16 +20,35 @@
   </div>
 
   <section class="page-section">
-    <h1>管理番号</h1>
-    <p>作品を管理するための独自システム。</p>
-    <p><strong>AWN-0001-A</strong></p>
-    <ul style="margin-left:20px; color:#e2e8f0;">
-      <li><strong>AWN</strong> … 全作品共通</li>
-      <li><strong>0001</strong> … 通し番号</li>
-      <li><strong>A</strong> … 一次作品（本編）</li>
-      <li><strong>B以降</strong> … 派生・設定資料</li>
+    <h1>作品管理番号について</h1>
+    <p>僕の作品には、独自の「管理番号」を付けています。これによって本編と派生作品、設定資料を一貫して管理しています。</p>
+    <p>例：<strong>AWN-0001-A</strong></p>
+  </section>
+
+  <section class="page-section" style="padding-top:20px;">
+    <h2>番号の構成</h2>
+    <ul style="margin-left:20px; color:var(--text-soft);">
+      <li><strong>AWN</strong> … 全作品共通の接頭辞（Anonymous Writer Novels）</li>
+      <li><strong>0001</strong> … 作品全体の通し番号（第1作、第2作…）</li>
+      <li><strong>A</strong> … 一次作品（本編・主作）</li>
+      <li><strong>B 以降</strong> … その番号作品の二次以降の作品、設定資料、派生系統</li>
     </ul>
-    <p style="margin-top:30px;">検索や特設サイトはこの番号を基準に動いています。</p>
+    <p style="margin-top:20px;">この規則によって、本編とそれに関連する資料・派生を正確に管理できます。検索ページや特設サイトへのリンクも、この番号を基準にしています。</p>
+  </section>
+
+  <section class="page-section" style="padding-top:20px;">
+    <h2>実際の例</h2>
+    <div class="card" style="margin:20px 0;">
+      <h3>AWN-0001-A</h3>
+      <p>世界最難関のダンジョンが、なぜかてくてくついてくる</p>
+      <p>一次作品（本編）。派生作品や設定資料は同じ番号のB以降になります。</p>
+    </div>
+    <div class="card" style="margin:20px 0;">
+      <h3>AWN-0002-A</h3>
+      <p>無色の魔術師</p>
+      <p>異世界ファンタジー。無色の魔力を持つ少年の物語です。</p>
+    </div>
+    <p>作品情報は <code>novels_lists</code> リポジトリに集約されており、検索ページはそこから動的に読み取ります。詳細ページでは、その番号に関連するすべてのファイルを整理して表示します。</p>
   </section>
 
   <footer>© 匿名の作家さん</footer>
