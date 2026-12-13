@@ -3,53 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>管理番号について | 匿名の作家さん</title>
+  <title>管理番号 | 匿名の作家さん</title>
   <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="particles" id="particles"></div>
-  <header class="header">
-    <div class="container">
-      <a href="index.html" class="logo">匿名の作家さん</a>
-      <nav>
-        <a href="index.html">トップ</a>
-        <a href="about.html">挨拶</a>
-        <a href="https://aw-anonymous-writer.github.io/search/">作品検索</a>
-        <a href="management.html">管理番号</a>
-        <a href="https://kakuyomu.jp/users/anonymous-writer" target="_blank">カクヨム</a>
-      </nav>
-    </div>
-  </header>
+  <div class="hamburger"><span></span></div>
+  <div class="menu-overlay">
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="about.html">挨拶</a>
+      <a href="https://aw-anonymous-writer.github.io/search/">作品検索</a>
+      <a href="management.html">管理番号</a>
+      <a href="https://kakuyomu.jp/users/anonymous-writer" target="_blank">カクヨム</a>
+    </nav>
+  </div>
 
   <section class="page-section">
-    <div class="container">
-      <h1>作品管理番号について</h1>
-      <p class="prologue">AWN SYSTEM</p>
-      <p>僕の作品には、独自の「管理番号」を付けています。</p>
-      <p>例：<strong>AWN-0001-A</strong></p>
-      <ul>
-        <li><strong>AWN</strong> ：全作品共通の接頭辞（Anonymous Writer Novels）</li>
-        <li><strong>0001</strong> ：作品全体の通し番号（第1作、第2作…）</li>
-        <li><strong>A</strong> ：一次作品（本編・主作）</li>
-        <li><strong>B 以降</strong> ：その番号作品の二次以降の作品、設定資料、派生系統</li>
-      </ul>
-      <p>この規則によって、本編とそれに関連する資料・派生を正確に管理できます。検索や特設サイトへのリンクもこの番号を基準にしています。</p>
-      <p>作品情報は <code>novels_lists</code> リポジトリに集約されており、検索ページはそこから動的に読み取ります。</p>
-      <div class="card" style="margin: 28px 0;">
-        <h3>AWN-0001-A</h3>
-        <p>世界最難関のダンジョンが、なぜかてくてくついてくる</p>
-      </div>
-      <a href="https://aw-anonymous-writer.github.io/search/" class="btn">作品検索へ</a>
-      <a href="index.html" class="btn secondary">トップに戻る</a>
-    </div>
+    <h1>管理番号</h1>
+    <p>作品を管理するための独自システム。</p>
+    <p><strong>AWN-0001-A</strong></p>
+    <ul style="margin-left:20px; color:#e2e8f0;">
+      <li><strong>AWN</strong> … 全作品共通</li>
+      <li><strong>0001</strong> … 通し番号</li>
+      <li><strong>A</strong> … 一次作品（本編）</li>
+      <li><strong>B以降</strong> … 派生・設定資料</li>
+    </ul>
+    <p style="margin-top:30px;">検索や特設サイトはこの番号を基準に動いています。</p>
   </section>
 
-  <footer>
-    <div class="container">
-      <p>© 匿名の作家さん</p>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
+  <footer>© 匿名の作家さん</footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>
