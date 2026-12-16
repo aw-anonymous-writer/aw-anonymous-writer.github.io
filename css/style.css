@@ -158,3 +158,27 @@ footer {
   .title { font-size: 2.8rem; }
   .page-section { padding: 120px 20px 60px; }
 }
+/* Subtle enhancements */
+.card {
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover::before { opacity: 1; }
+
+.work-cards {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .work-cards { grid-template-columns: 1fr; gap: 20px; }
+  .card { padding: 24px 20px; }
+  .card h4 { font-size: 1.3rem; }
+}
